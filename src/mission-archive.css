@@ -1,0 +1,69 @@
+﻿/* A light editorial chapter gives the dark constellation room to breathe. */
+.project-section.mission-archive {
+ --display-surface:#f4f5f5; --scene-rgb:100 118 137; --opposite-light:#819bb206;
+ --light-panel:#fff; --light-edge:#dce2e7; color:#1b2530; background:#f4f5f5;
+}
+.mission-archive .section-heading { max-width:740px; margin-bottom:30px; }
+.mission-archive .filter-row { gap:6px 18px; margin-bottom:26px; padding:0; border:0; border-radius:0; background:none; }
+.mission-archive .filter-row button { min-height:42px; padding:8px 0; border:0; border-bottom:1px solid transparent; border-radius:0; background:none; color:#64717c; font:11px/1.5 var(--mono); }
+.mission-archive .filter-row button.active { color:#a3432e; border-bottom-color:#bf6b52; background:none; }
+.mission-archive .filter-row button:hover { color:#192c3e; }
+.mission-archive .mission-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; align-items:stretch; }
+.mission-archive .project-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #dce2e7; border-radius:10px; background:#fff; box-shadow:none; }
+.mission-archive .project-card::before,.mission-archive .project-card::after { display:none; }
+.mission-archive .project-card > .mission-open { display:flex; flex:1; flex-direction:column; width:100%; height:auto; padding:0; color:inherit; background:transparent; transform:none; transform-style:flat; box-shadow:none; }
+.mission-archive .project-image { width:100%; aspect-ratio:16/9; background:#0e151e; border-bottom:1px solid #dce2e7; }
+.mission-archive .project-image img { object-fit:cover; padding:0; filter:saturate(.92) brightness(.96); transform:scale(1); transition:transform .6s var(--ease-out),filter .4s ease; }
+.mission-archive .image-fit-contain .project-image img { object-fit:contain; padding:8px; background:#101820; transform:scale(1); }
+.mission-archive .project-arrow { width:28px; height:28px; right:12px; bottom:12px; border:1px solid #ffffff40; border-radius:50%; color:#fff; background:#101820c9; font-size:15px; }
+.mission-archive .project-info { padding:23px; background:transparent; }
+.mission-card-meta { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 12px; }
+.mission-archive .project-type { color:#a64e38; font:10px/1.6 var(--mono); letter-spacing:.03em; }
+.mission-archive .project-type::before { content:none; }
+.mission-project-label { color:#697480; font:10px/1.6 var(--mono); }
+.mission-archive .project-info h3 { min-height:54px; margin:13px 0 14px; color:#1b2530; font-size:21px; line-height:1.3; letter-spacing:-.025em; }
+.mission-description { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin:0 0 23px; color:#596673; font-size:13px; line-height:1.85; }
+.mission-archive .project-info .tag-row { gap:5px 10px; }
+.mission-archive .project-info .tag-row span { max-width:100%; padding:0; border:0; border-radius:0; background:none; color:#64707d; font:10px/1.8 var(--mono); overflow-wrap:anywhere; }
+.mission-detail-link { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; padding-top:14px; border-top:1px solid #e6e9ec; color:#293c4c; font-size:11px; line-height:1.5; font-weight:600; }
+.mission-detail-link .icon-mark { color:#a64e38; transition:transform .3s ease; }
+.mission-archive .project-controls { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top:30px; }
+.mission-archive .project-controls p { margin:0; color:#687580; font:11px/1.6 var(--mono); }
+.mission-archive .project-controls .button { min-height:44px; padding:10px 18px; border:1px solid #c3ccd5; border-radius:24px; color:#263c4d; background:transparent; font-size:12px; }
+.mission-archive .project-controls .button:hover { border-color:#8f9fae; background:#eaf0f4; }
+.mission-archive .project-card:focus-within { outline:2px solid #668daa; outline-offset:3px; }
+.mission-archive .mission-open:focus-visible .project-image img { filter:saturate(1) brightness(1); }
+.mission-destinations { display:flex; flex-wrap:wrap; gap:10px 20px; padding:12px 23px; border-top:1px solid #b5c3cf40; }
+.mission-destinations a { display:inline-flex; align-items:center; gap:8px; min-height:36px; color:inherit; font:11px/1.5 var(--mono); }
+.mission-destinations a:hover { text-decoration:underline; text-underline-offset:4px; }
+.modal-content .mission-destinations { margin-top:20px; padding-inline:0; }
+@media (hover:hover) and (pointer:fine) {
+ .mission-archive .project-card:not(.is-pending):hover { transform:translateY(-3px); border-color:#b6c4cf; box-shadow:0 10px 28px #1c30430a; }
+ .mission-archive .project-card:hover .mission-open { transform:none; box-shadow:none; }
+ .mission-archive .project-card:hover .project-image img { filter:saturate(1) brightness(1); transform:scale(1.018); }
+ .mission-archive .image-fit-contain:hover .project-image img { transform:scale(1); }
+ .mission-open:hover .mission-detail-link .icon-mark { transform:translate(2px,-2px); }
+}
+@media (min-width:701px) and (max-width:1050px) {
+ .mission-archive .mission-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .mission-archive .mission-grid > .project-card:last-child:nth-child(odd) { width:calc(50% - 13px); grid-column:1/-1; justify-self:center; }
+}
+@media (max-width:700px) {
+ .mission-archive .mission-grid { grid-template-columns:1fr; gap:24px; }
+ .mission-archive .project-info h3 { min-height:0; }
+ .mission-description { -webkit-line-clamp:4; }
+ .mission-archive .project-info { padding:22px; }
+ .mission-archive .filter-row { gap:4px 16px; }
+ .mission-destinations a { min-height:44px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .mission-archive .project-card,.mission-archive .project-card img,.mission-detail-link .icon-mark { transition:none; }
+ .mission-archive .project-card:hover,.mission-archive .project-card:hover .project-image img { transform:none; }
+}
+/* Keep the universe in the atmosphere, away from the reading surface. */
+.section > .cosmic-sky :is(.cosmic-feature,.cosmic-orbits,.sky-chart,.cosmic-equations) { display:none; }
+.section > .cosmic-sky .cosmic-nebula { opacity:.2; }
+.section > .cosmic-sky { opacity:.45; }
+.section:not(.dark-section) > .cosmic-sky { opacity:.18; }
+.section::before,.section:has(> .shell > .section-heading.is-current)::before { opacity:.12; }
+.section > .cosmic-meteors { opacity:.4; }

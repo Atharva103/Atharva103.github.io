@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs><radialGradient id="bg" cx="50%" cy="48%"><stop stop-color="#33302d"/><stop offset="1" stop-color="#111"/></radialGradient></defs>
+  <rect width="600" height="450" fill="url(#bg)"/><circle cx="300" cy="217" r="151" fill="#202020" stroke="#555" stroke-width="3"/><circle cx="300" cy="217" r="125" fill="#d0ceca"/><circle cx="300" cy="217" r="104" fill="#36302c"/>
+  <path d="M300 113a104 104 0 0 1 91 54l-91 50z" fill="#ff625d"/><path d="M391 167a104 104 0 0 1-31 130l-60-80z" fill="#d4a16f"/><path d="M360 297a104 104 0 0 1-125-2l65-78z" fill="#6f8e63"/><path d="M235 295a104 104 0 0 1-26-128l91 50z" fill="#c9a54f"/><path d="M209 167a104 104 0 0 1 91-54v104z" fill="#a94b3c"/>
+  <circle cx="300" cy="217" r="44" fill="#ded9d0" stroke="#f2f0ec" stroke-width="4"/><path d="M284 216c10-18 22-18 32 0-10 18-22 18-32 0z" fill="#628257"/>
+  <rect x="58" y="54" width="102" height="32" rx="4" fill="#1a1b1b" stroke="#484848"/><circle cx="75" cy="70" r="4" fill="#ff625d"/><path d="M88 70h54" stroke="#ddd" stroke-width="4" stroke-linecap="round"/><rect x="437" y="341" width="107" height="34" rx="4" fill="#1a1b1b" stroke="#484848"/><path d="M455 358h72" stroke="#ddd" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+.solar-passage { position:fixed; z-index:2; inset:0; overflow:hidden; pointer-events:none; --solar-opacity:0; }
+.solar-passage canvas { position:absolute; inset:0; display:block; width:100%; height:100%; }
+.solar-fallback { position:absolute; left:var(--solar-x); top:var(--solar-y); width:calc(var(--solar-radius)*2); height:calc(var(--solar-radius)*2); border-radius:50%; transform:translate(-50%,-50%); opacity:var(--solar-opacity); background:radial-gradient(circle at 42% 40%,#fff4da,rgb(var(--solar-light-rgb,255 193 104)) 90%); box-shadow:0 0 28px #ffffff80,0 0 90px rgb(var(--solar-light-rgb,255 193 104) / .15); }
+.solar-passage[data-rendered] .solar-fallback { display:none; }
+.solar-grade { position:absolute; inset:0; opacity:calc(var(--solar-opacity)*var(--solar-warmth,0)); background:radial-gradient(ellipse 100% 110% at 0% 45%,rgb(var(--solar-light-rgb,255 193 104) / .19),transparent 76%); }
+/* These selectors deliberately cannot affect the launch page before takeoff. */
+.departure-flight { position:fixed; z-index:1; inset:0; width:100%; height:100%; pointer-events:none; }
+.launch-sequence[data-phase='warp'] .launch-horizon { opacity:clamp(0,calc(1 - var(--departure-turn,0)*1.4),1); transform:scale(calc(1 + var(--flight-approach,0)*.32)); transform-origin:70% 70%; }
+.launch-sequence[data-phase='warp'][data-departure-ready] .launch-horizon { opacity:0; }
+.launch-sequence:is([data-phase='transit'],[data-phase='cruise'],[data-phase='reveal']) .launch-horizon { opacity:0; }
+.launch-sequence:is([data-phase='warp'],[data-phase='transit'],[data-phase='cruise'],[data-phase='reveal']) .journey-air { opacity:.25; }
+.launch-sequence[data-phase='reveal'] { animation:none; opacity:calc(1 - var(--flight-arrival,0)); }
+.launch-sequence:is([data-phase='transit'],[data-phase='cruise'],[data-phase='reveal']) .journey-destination { color:#edc4a9; }
+/* One arrival fade, rather than multiplying the page and hero fades together. */
+#root #main-content[data-launch-state='arriving'] { transition:none; }
+#root #main-content .hero:is([data-entry='revealing'],[data-entry='arrived']) { animation:none; transition:none; }
+#root #main-content .hero[data-entry='revealing'] { opacity:var(--journey-arrival,0); }
+#root #main-content .hero[data-entry='arrived'] { opacity:1; }
+@media(prefers-reduced-motion:reduce) { .solar-passage { display:none; } }
+
+.interstellar-passage { position:fixed; z-index:3; inset:0; width:100%; height:100%; pointer-events:none; }

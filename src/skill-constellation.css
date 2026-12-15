@@ -1,0 +1,154 @@
+.skills-section.constellation-section {
+  --display-surface: #0b0d14; --scene-rgb: var(--space-blue-rgb); --opposite-light: rgb(var(--space-blue-rgb) / .08);
+  color: #e9edf5; background-color: #0b0d14;
+}
+.constellation-section > .cosmic-sky .sky-chart { opacity: .23; }
+.constellation-section > .cosmic-sky .cosmic-equations { opacity: .14; }
+.constellation-section .section-heading { max-width: 880px; }
+.constellation-section .skill-project-actions > :is(a,button) { color: #e9a48a; }
+.skill-universe { position: relative; min-width: 0; }
+.constellation-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; padding-bottom:21px; border-bottom:1px solid #7892b22b; }
+.constellation-categories { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.constellation-categories button { position:relative; min-height:44px; padding:10px 16px; border:1px solid transparent; border-radius:24px; background:transparent; color:#a3b0c0; font:12px/1.4 var(--mono); transition:background .25s,color .25s,border-color .25s; }
+.constellation-categories button[aria-pressed='true'] { color:#ffe2d4; background:#df815716; border-color:#d995744d; }
+.constellation-categories button:hover { color:#fff0e9; background:#cf855b0d; }
+.constellation-search { display:flex; gap:10px; align-items:center; width:225px; min-height:44px; border-bottom:1px solid #7892b24a; color:#849bb3; }
+.constellation-search svg { width:16px; height:16px; flex-shrink:0; }
+.constellation-search input { width:100%; min-width:0; padding:10px 0; border:0; border-radius:0; color:#e1e9f3; background:transparent; font:11px/1.5 var(--mono); }
+.constellation-search input::placeholder { color:#91a0b3; opacity:1; }
+.constellation-search:focus-within { border-color:#efac8d; }
+.constellation-search input:focus-visible { outline:0; }
+.constellation-filters { display:flex; gap:7px; flex-wrap:wrap; margin-top:20px; }
+.constellation-filters button { min-height:36px; padding:7px 12px; border:1px solid #7087a42b; border-radius:20px; background:#11182155; color:#9bacc0; font:10px/1.5 var(--mono); transition:color .25s,border-color .25s,background .25s; }
+.constellation-filters button[aria-pressed='true'] { color:#d8e7f8; border-color:#85a6c685; background:#23364c66; }
+.constellation-filters button:hover { border-color:#85a6c666; color:#edf4ff; }
+.constellation-results { display:flex; flex-wrap:wrap; gap:8px; padding-block:20px; max-height:200px; overflow:auto; }
+.constellation-results button { display:flex; align-items:center; gap:12px; padding:7px 12px; min-height:40px; border-radius:5px; border:1px solid #7892b236; color:#c3d4e5; background:#151d2a; font-size:12px; }
+.constellation-results button span { color:#ed9b7b; }
+.constellation-results p { color:#acbed1; font-size:14px; }
+.constellation-body { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:32px; align-items:start; margin-top:20px; }
+.constellation-space { min-width:0; position:relative; }
+.constellation-invitation { display:flex; align-items:center; gap:9px; min-height:32px; padding-inline:6px; }
+.constellation-invitation p { margin:0; color:#9eafc2; font:10px/1.7 var(--mono); }
+.constellation-live-dot { width:4px; height:4px; flex:0 0 4px; border-radius:50%; background:#e99d7c; box-shadow:0 0 9px #e99d7c50; }
+.attention-equation { margin-left:auto; color:#7593b365; font:9px/1.5 var(--mono); }
+.constellation-map { position:relative; isolation:isolate; width:100%; min-width:0; overflow:hidden; touch-action:pan-y; background:radial-gradient(ellipse 50% 40% at 43% 43%,#d5794d08,transparent 85%),radial-gradient(ellipse 45% 30% at 75% 65%,#286ebd14,transparent 90%); }
+.skill-network-canvas { position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+.constellation-node { --star-color:#a8b5d7; position:absolute; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:9px; width:120px; min-height:72px; padding:6px 3px; color:#b9c8db; background:transparent; border:0; border-radius:14px; transform:translate(-50%,-50%); transition:opacity .3s ease,color .25s ease; -webkit-tap-highlight-color:transparent; }
+.constellation-node[data-tone='coral'] { --star-color:#efa17f; }
+.constellation-node[data-tone='blue'] { --star-color:var(--space-rim); }
+.constellation-node[data-dim] { opacity:.72; }
+.constellation-node[data-related] { color:#e1eaf5; }
+.constellation-node[data-active] { color:#fff3eb; opacity:1; }
+.constellation-node:focus-visible { outline:1px solid #e6ab8d; outline-offset:1px; opacity:1; }
+.constellation-node-label { max-width:100%; font:11px/1.45 var(--mono); text-align:center; text-wrap:balance; overflow-wrap:normal; text-shadow:0 1px 8px #0b0d14,0 0 4px #0b0d14; }
+.skill-star { position:relative; display:grid; place-items:center; flex:0 0 25px; width:25px; height:25px; border:1px solid color-mix(in srgb,var(--star-color) 29%,transparent); border-radius:50%; background:#111822cc; transition:box-shadow .35s ease,border-color .35s ease; }
+.skill-star::before { position:absolute; inset:-13px; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--star-color) 14%,transparent),transparent 70%); content:''; }
+.skill-star { color:var(--star-color); }
+.skill-star .skill-icon { position:relative; z-index:1; width:16px; height:16px; max-width:16px; flex-basis:16px; object-fit:contain; pointer-events:none; filter:saturate(.82) brightness(1.18); transition:transform .22s ease,filter .22s ease; }
+.skill-star img[src$='/github.svg'],.skill-star img[src$='/amazonwebservices.svg'] { filter:brightness(0) invert(.86); }
+.constellation-node[data-active] .skill-star { border-color:#eda780a6; box-shadow:0 0 0 5px #eda78009,0 0 20px #dc754b15; }
+.constellation-node[data-active] .skill-star { color:#ffe2c5; }
+.constellation-node[data-active] .skill-star .skill-icon { transform:scale(1.08); }
+.constellation-node[aria-pressed='true'] .skill-star { border-color:#e9a88b99; }
+.constellation-node:active .skill-star { transform:scale(.92); }
+.constellation-node:hover .skill-star { border-color:var(--star-color); }
+.constellation-map[data-animate='true'] .skill-star::before { animation:skill-star-breathe 5.5s ease-in-out var(--pulse-delay) infinite alternate; }
+.constellation-map-caption { position:absolute; bottom:13px; inset-inline:12px; display:flex; justify-content:space-between; gap:12px; pointer-events:none; color:#7590ad80; font:8px/1.6 var(--mono); letter-spacing:.1em; }
+.constellation-footnote { margin:7px 6px 0; max-width:580px; color:#7f92a9; font:10px/1.8 var(--mono); }
+.skill-insight { align-self:center; min-width:0; width:100%; height:auto; padding:14px; border:1px solid #7892b224; border-radius:9px; background:#10151dcc; box-shadow:none; }
+.skill-insight-title { display:flex; align-items:center; gap:10px; margin:0 0 12px; }
+.skill-insight-icon { display:grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border:1px solid #849bb63b; border-radius:8px; background:#1b273788; }
+.skill-insight-icon .skill-icon { width:18px; height:18px; filter:saturate(.72) brightness(1.15); }
+.skill-insight h3 { margin:0; min-width:0; color:#eff3f9; font:600 18px/1.3 'Manrope',sans-serif; letter-spacing:-.025em; overflow-wrap:anywhere; }
+.skill-insight-copy { min-height:0; }
+.skill-insight h4 { margin:0 0 11px; color:#c4d2e1; font-size:12px; line-height:1.6; font-weight:600; }
+.skill-insight-copy p { margin:0; color:#9fadc1; font-size:12px; line-height:1.75; }
+.skill-relations { margin-top:14px; padding-top:12px; border-top:1px solid #7892b229; }
+.skill-relations > h4,.skill-evidence > h4 { color:#7f96af; font:9px/1.6 var(--mono); letter-spacing:.05em; text-transform:uppercase; }
+.skill-relations > div { display:flex; flex-wrap:wrap; gap:6px; }
+.skill-relations button { display:flex; align-items:center; gap:6px; min-height:32px; padding:5px 7px; border:1px solid #7892b233; border-radius:5px; color:#bed0e3; background:#16233566; font:10px/1.4 var(--mono); text-align:left; }
+.skill-relations button span { color:#eaa382; }
+.skill-relations button:hover { border-color:#d3926e88; color:#ffe2d2; }
+.skill-evidence { margin-top:16px; }
+.skill-evidence > button { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:8px 0; min-height:36px; border-bottom:1px solid #7892b229; background:transparent; color:#c9d6e4; font:11px/1.5 'Manrope',sans-serif; text-align:left; }
+.skill-evidence > button span { color:#e99b7b; }
+.skill-evidence > a { display:flex; align-items:center; gap:9px; min-height:32px; margin-top:8px; color:#efac8e; font:10px/1.6 var(--mono); }
+.skill-evidence > a:hover { text-decoration:underline; text-underline-offset:4px; }
+.constellation-empty { display:grid; place-items:center; min-height:340px; color:#8fa2b9; font-size:13px; text-align:center; }
+@keyframes skill-star-breathe { from { opacity:.45; scale:.9; } to { opacity:1; scale:1.15; } }
+@media (max-width:1000px) {
+ .constellation-body { grid-template-columns:minmax(0,1fr) 220px; gap:18px; }
+ .skill-insight { padding:14px; }
+ .constellation-node { width:108px; }
+ .attention-equation { display:none; }
+}
+@media (max-width:800px) {
+ .constellation-body { grid-template-columns:minmax(0,1fr); gap:18px; }
+ .skill-insight { display:block; max-width:360px; justify-self:center; }
+ .skill-insight-copy { min-height:0; }
+}
+@media (max-width:650px) {
+ .constellation-toolbar { gap:12px; padding-bottom:15px; }
+ .constellation-categories { gap:2px; width:100%; justify-content:space-between; }
+ .constellation-categories button { padding:9px 10px; font-size:10px; }
+ .constellation-search { width:100%; }
+ .constellation-filters { flex-wrap:nowrap; overflow-x:auto; padding:3px 2px 10px; margin-top:13px; scrollbar-width:thin; scrollbar-color:#40516b transparent; }
+ .constellation-filters button { flex:0 0 auto; min-height:40px; font-size:10px; }
+ .constellation-body { margin-top:16px; gap:22px; }
+ .constellation-node { width:96px; min-height:72px; }
+ .constellation-node-label { font-size:11px; }
+ .skill-star { width:24px; flex-basis:24px; height:24px; }
+ .constellation-map-caption { font-size:7px; }
+ .constellation-footnote { font-size:9px; }
+ .skill-insight { max-width:360px; padding:14px; }
+ .skill-insight h3 { font-size:18px; }
+ .skill-insight-title { margin:0 0 12px; }
+ .skill-insight-copy { min-height:0; }
+ .skill-relations { margin-top:14px; padding-top:12px; border-top:1px solid #7892b229; }
+ .skill-relations button { min-height:44px; padding-inline:10px; }
+ .skill-evidence > button { min-height:48px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .skill-universe *, .skill-universe *::before { animation:none !important; transition:none !important; }
+}
+.constellation-motion { flex:0 0 auto; min-height:36px; margin-left:auto; padding:6px 8px; border:1px solid #7892b22b; border-radius:5px; background:transparent; color:#9aadc4; font:9px/1.5 var(--mono); }
+.constellation-motion:hover { color:#e9ad8f; border-color:#d89b7755; }
+@media (prefers-reduced-motion:reduce) { .constellation-motion { display:none; } }
+/* Keep the meaningful skill graph distinct from the distant star field. */
+.constellation-section > .cosmic-sky :is(.sky-chart,.cosmic-equations) { display:none; }
+.constellation-node { display:block; min-height:72px; padding:0 3px; transform:translate(-50%,-14px); transform-origin:50% 14px; }
+.constellation-node[data-dim] { opacity:.68; }
+.constellation-node-label { display:block; margin-top:9px; }
+.skill-star { width:28px; height:28px; margin-inline:auto; }
+.constellation-node[data-active] .skill-star { box-shadow:0 0 0 5px #eda7800c,0 0 25px #dc754b25; }
+@media (max-width:650px) { .skill-star { width:28px; height:28px; } }
+.constellation-node-label { width:fit-content; margin-inline:auto; }
+@media (prefers-reduced-motion:no-preference) {
+ .skill-insight-copy > div { animation:skill-insight-in .22s ease-out both; }
+}
+@keyframes skill-insight-in { from { opacity:.4; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) {
+ .constellation-node:active .skill-star,.constellation-node[data-active] .skill-star .skill-icon { transform:none; }
+}
+/* One compact discipline selector replaces the secondary row of filter pills. */
+.constellation-toolbar { gap:12px; }
+.constellation-categories { margin-right:auto; }
+.constellation-categories button { padding-inline:12px; }
+.constellation-group-picker { flex:0 1 170px; min-width:0; }
+.constellation-group-picker .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.constellation-group-picker select { width:100%; min-height:44px; padding:10px 24px 10px 10px; border:1px solid #7892b22b; border-radius:6px; color:#b3c1d1; background:#10151d; font:11px/1.5 var(--mono); color-scheme:dark; }
+.constellation-search { width:175px; }
+.constellation-group-picker select:focus-visible { outline:1px solid #e5a181; outline-offset:3px; }
+.constellation-map { background:none; }
+.skill-relations { margin-top:12px; padding-top:10px; }
+.skill-relations > h4,.skill-evidence > h4 { margin-bottom:7px; text-transform:none; letter-spacing:0; }
+.skill-relations button { border-color:transparent; background:#1a253044; }
+.skill-evidence { margin-top:12px; }
+@media (max-width:650px) {
+ .constellation-toolbar { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+ .constellation-categories { grid-column:1/-1; margin:0; }
+ .constellation-categories button { padding-inline:8px; }
+ .constellation-group-picker { grid-column:1/-1; width:100%; min-width:0; }
+ .constellation-search:only-child { grid-column:1/-1; }
+}

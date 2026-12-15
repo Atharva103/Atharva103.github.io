@@ -1,0 +1,76 @@
+/* Milestones sit over the same shared nebula as every other chapter. */
+#achievements .achievement-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+#achievements .achievement-card { position:relative; isolation:isolate; overflow:hidden; border:1px solid #729fc342; border-radius:12px; background:radial-gradient(ellipse at 100% 0,#286ebd16,transparent 75%),linear-gradient(145deg,#151e2cf5,#0c1420f2); box-shadow:0 10px 36px #00000014; }
+#achievements .achievement-image { z-index:1; background:#0c1420; border-bottom:1px solid #7892b223; }
+#achievements .achievement-image:not(.is-logo) img { object-fit:contain; }
+#achievements .achievement-image::after { position:absolute; inset:55% 0 0; content:''; background:linear-gradient(transparent,#0b0d14b3); pointer-events:none; }
+#achievements .milestone-distinction { position:absolute; z-index:2; left:16px; bottom:13px; max-width:calc(100% - 32px); padding:5px 9px; border:1px solid #e6ad8b52; border-radius:5px; background:#101722e8; color:#f3c6a9; font:10px/1.6 var(--mono); }
+#achievements .achievement-info { position:relative; z-index:1; padding:23px; }
+#achievements .milestone-kicker { display:block; margin-bottom:10px; color:#8eabc7; font:10px/1.7 var(--mono); }
+#achievements .achievement-info h3 { min-height:2.6em; margin:0 0 14px; font-size:21px; line-height:1.3; font-weight:600; letter-spacing:-.025em; }
+#achievements .achievement-info p { margin-bottom:20px; color:#a8b8cb; font-size:13px; line-height:1.85; }
+#achievements .achievement-meta { gap:8px 14px; border-color:#7892b228; color:#8ea6bf; font-size:10px; }
+#achievements .achievement-meta span { align-items:flex-start; }
+#achievements .achievement-meta span:first-child { white-space:nowrap; }
+#achievements .achievement-meta span { max-width:100%; }
+#achievements .achievement-meta svg { margin-top:1px; stroke:#b8a28e; }
+#achievements .achievement-video-link { min-height:42px; margin-bottom:20px; padding:7px 12px; border-color:#7892b23d; background:#15233499; color:#bed5e8; font-size:11px; }
+#achievements .achievement-video-link:hover { border-color:#d999795e; color:#f5c3a8; }
+
+/* A typographic event cover makes the leadership result explicit, without invented photos. */
+#achievements .achievement-image.is-logo-endava { background:radial-gradient(ellipse at 80% 15%,#286ebd2b,transparent 70%),radial-gradient(ellipse at 10% 90%,#d77e4920,transparent 70%),#101722; }
+#achievements .achievement-image.is-logo-endava::before { width:90%; height:60%; border:1px solid #87afc32b; border-radius:50%; transform:rotate(-24deg); background:transparent; }
+#achievements .achievement-image.is-logo-endava img { position:absolute; z-index:2; top:25px; left:22px; width:34%; height:30px; max-height:none; filter:brightness(0) invert(.9); object-position:left center; }
+#achievements .insync-art-rank { position:relative; z-index:2; align-self:center; margin-top:8px; color:#d4dfec; font:400 clamp(25px,2.7vw,36px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; }
+#achievements .insync-art-rank b { font-size:1.6em; font-weight:500; color:#efc1a5; }
+
+/* The additional win remains visible as a quieter, full-width supporting milestone. */
+#achievements .achievement-secondary { grid-column:1/-1; display:grid; grid-template-columns:190px minmax(0,1fr); align-items:center; background:#101722d9; }
+#achievements .achievement-secondary .achievement-image { width:100%; border:0; background:transparent; }
+#achievements .achievement-secondary .achievement-image.is-logo-ecell { background:#080810; }
+#achievements .achievement-image.is-logo-ecell img { position:absolute; inset:0; width:100%; height:100%; max-height:none; object-fit:contain; }
+#achievements .achievement-image.is-logo-ecell::after { display:none; }
+#achievements .achievement-secondary .milestone-distinction { display:none; }
+#achievements .achievement-secondary .achievement-info { padding:24px; }
+#achievements .achievement-secondary .achievement-info h3 { min-height:0; font-size:18px; }
+#achievements .achievement-secondary .achievement-info p { margin-bottom:15px; }
+#achievements .achievement-secondary .achievement-meta { margin-top:0; padding-top:13px; }
+#achievements .milestone-art-credit { display:block; width:fit-content; margin:18px 0 0 auto; padding:6px 0; color:#7f95ab; font:9px/1.7 var(--mono); }
+#achievements .milestone-art-credit:hover { color:#b9cde0; text-decoration:underline; text-underline-offset:4px; }
+
+/* Existing pointer tracking lights a surface gently; it never emits cursor trails. */
+#achievements .achievement-card::before { position:absolute; display:block; z-index:0; inset:0; height:auto; content:''; opacity:1; transform:none; pointer-events:none; background:radial-gradient(ellipse 240px 180px at var(--card-light-x,75%) var(--card-light-y,0%),#84c8ff12,transparent 90%),radial-gradient(ellipse at 0 100%,#d8643f0c,transparent 75%); }
+#achievements .achievement-card:focus-within { border-color:#89b5d26b; outline:1px solid #89b5d26b; outline-offset:3px; }
+@media (hover:hover) and (pointer:fine) {
+ #achievements .achievement-card:not(.is-pending):hover { border-color:#a6b7c756; transform:translateY(-2px); box-shadow:0 12px 32px #0002; }
+ #achievements .achievement-card:hover::before { opacity:1; transform:none; }
+}
+
+/* A sparse side route links the actual company markers, alongside the spaceship. */
+#experience .career-constellation { position:absolute; z-index:0; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+#experience .career-route-base,#experience .career-route-progress { fill:none; stroke-width:.7; vector-effect:non-scaling-stroke; stroke-linecap:round; }
+#experience .career-route-base { stroke:#7da8c42b; }
+#experience .career-route-progress { stroke:#9cc5dc73; stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--timeline-progress,0)); }
+#experience .career-route-star { fill:#9dc4d7; opacity:.38; }
+@media (prefers-reduced-motion:no-preference) {
+ #experience .timeline[data-in-flight] .career-route-star { animation:career-beacon 5s ease-in-out var(--beacon-delay) infinite alternate; }
+}
+@keyframes career-beacon { from { opacity:.25; } to { opacity:.65; } }
+@media (max-width:1000px) and (min-width:701px) {
+ #achievements .achievement-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #achievements .achievement-featured:nth-child(3) { grid-column:1/-1; width:calc(50% - 12px); justify-self:center; }
+}
+@media (max-width:700px) {
+ #achievements .achievement-grid { grid-template-columns:1fr; gap:22px; }
+ #achievements .achievement-info { padding:22px; }
+ #achievements .achievement-info h3 { min-height:0; font-size:21px; }
+ #achievements .achievement-secondary { display:flex; }
+ #achievements .achievement-secondary .achievement-image { max-width:190px; margin-inline:auto; }
+ #achievements .achievement-secondary .achievement-info { width:100%; padding-top:12px; }
+ #achievements .achievement-secondary .achievement-info h3 { font-size:18px; }
+ #achievements .insync-art-rank { font-size:35px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ #achievements .achievement-card:hover { transform:none; }
+ #achievements .achievement-card,#experience .career-route-star { animation:none; transition:none; }
+}

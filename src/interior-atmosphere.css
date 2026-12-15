@@ -1,0 +1,137 @@
+/* The launch console and every interior chapter share one atmospheric palette. */
+:root { background:#0b0d14; }
+#root { position:relative; isolation:isolate; }
+#main-content { position:relative; isolation:isolate; background:transparent; }
+.universe-background { position:fixed; z-index:-1; inset:0; overflow:hidden; pointer-events:none; background:#0b0d14; }
+.universe-background::before {
+ position:absolute; z-index:1; inset:-6%; content:'';
+ background:
+  radial-gradient(ellipse 75% 85% at 98% 24%,rgb(var(--space-blue-rgb) / .18),transparent 76%),
+  radial-gradient(ellipse 70% 80% at 3% 96%,rgb(var(--space-blue-rgb) / .14),transparent 78%),
+  radial-gradient(ellipse 65% 75% at 0% 52%,#d8643f14,transparent 78%),
+  radial-gradient(ellipse 60% 70% at 93% 94%,#d8643f10,transparent 80%);
+}
+.universe-background .living-starfield { position:absolute; z-index:2; inset:0; width:100%; height:100%; display:block; opacity:.65; mask-image:none; transition:opacity .8s ease; }
+.universe-background[data-phase]:not([data-phase='idle']):not([data-phase='reveal']) .living-starfield { opacity:1; }
+@media (prefers-reduced-motion:reduce) { .universe-background .living-starfield { transition:none; } }
+@media (prefers-reduced-motion:no-preference) {
+ .universe-background[data-moving]::before { animation:universe-breathe 24s ease-in-out infinite alternate; }
+}
+@keyframes universe-breathe { from { opacity:.8; transform:translate3d(-1%,0,0); } to { opacity:1; transform:translate3d(1%,1%,0); } }
+#main-content > .section {
+ --ink:#e7edf5; --copy:#a7b4c5; --muted:#91a1b5; --line:#7892b22b;
+ --accent-ink:#e8a58d; --charcoal:#0b0d14; --display-surface:#0b0d14;
+ --light-panel:#111925; --light-edge:#7892b22e; --surface-shadow:#00000018;
+ --scene-rgb:40 110 189; --scene-panel:#101722; --surface-light:#286ebd0d;
+ --opposite-light:#d8643f08;
+ color:var(--ink); background:transparent;
+}
+#main-content > .section::after,#main-content > .section::before { display:none; }
+#main-content > section > .cosmic-sky { display:none; }
+#main-content > .hero {
+ background:transparent;
+ --hero-ambient:radial-gradient(ellipse 59% 70% at 3% 52%,#ff784414,#a94f300d 45%,transparent 78%),radial-gradient(ellipse 48% 70% at 65% 25%,#286ebd13,transparent 79%);
+}
+#main-content > .hero::before { mask-image:linear-gradient(180deg,#000 55%,transparent 100%); }
+@media (min-width:901px) {
+ #main-content .hero-portrait { mask-image:linear-gradient(180deg,transparent,#000 17%,#000 100%),linear-gradient(90deg,transparent 20%,#000 68%); mask-composite:intersect; }
+}
+.site-footer { background:transparent; border-top-color:transparent; }
+#main-content .section-heading { max-width:760px; margin-bottom:40px; }
+#main-content .section-heading h2 {
+ margin-bottom:20px; color:#e9eff6; font-family:'Manrope',Arial,sans-serif;
+ font-size:clamp(29px,3.25vw,44px); font-weight:600; line-height:1.2;
+ letter-spacing:-.035em; word-spacing:normal; -webkit-text-stroke:0;
+}
+#main-content .section-heading p { max-width:590px; color:#99aabe; font-size:15px; line-height:1.9; }
+#main-content .section-heading .eyebrow { color:#dda28e; font-size:10px; letter-spacing:.09em; }
+#main-content .section-heading .eyebrow::after { background:linear-gradient(90deg,#cb8971,#76b9ed88); }
+
+/* Origins reads like an introduction, rather than a dashboard. */
+#main-content .about-photo { width:100%; max-width:360px; align-self:center; justify-self:center; overflow:visible; border:0; border-radius:0; box-shadow:none; background:transparent; }
+#main-content .about-photo-frame { aspect-ratio:2/3; background:transparent; overflow:hidden; }
+#main-content .about-photo-frame img {
+ width:100%; height:100%; max-width:100%; max-height:none; margin-inline:auto; object-fit:cover; object-position:center 65%; filter:saturate(.78);
+ mask-image:linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 88%,transparent);
+ mask-composite:intersect;
+}
+#main-content .photo-caption { padding:5px 12px 0; border:0; background:transparent; text-align:center; }
+#main-content .photo-caption span { color:#9eb2c8; }
+#main-content .photo-caption b { color:#e3eaf3; font-weight:500; }
+#main-content .about-copy .lead { color:#dce6f1; font-size:clamp(20px,2vw,24px); line-height:1.7; }
+#main-content .about-copy > p:not(.lead) { color:#9dacc0; }
+#main-content .fact-grid { gap:24px 30px; padding-top:28px; border-color:#7892b229; }
+#main-content .fact-grid > div { padding:0; border:0; border-radius:0; background:none; }
+#main-content .fact-grid > div > span { color:#8aa8c5; font-size:10px; }
+#main-content .fact-grid b { color:#dce5f0; font-size:14px; font-weight:500; line-height:1.7; }
+#main-content .fact-grid small { color:#8f9fb3; font-size:10px; }
+
+/* Restrained console surfaces keep the selected work in the foreground. */
+#main-content .mission-archive .project-card {
+ color:#e7edf5; border-color:#719fc440;
+ background:radial-gradient(ellipse at 100% 0,rgb(var(--space-blue-rgb) / .13),transparent 70%),radial-gradient(ellipse at 0 100%,#d8643f0d,transparent 65%),linear-gradient(140deg,#161b27e8,#0c1320ed); box-shadow:none;
+}
+#main-content .mission-archive .project-image { border-color:#7892b225; }
+#main-content .mission-archive .project-info h3 { color:#e3ecf6; font-size:21px; font-weight:600; }
+#main-content .mission-archive .mission-description { color:#9dacbf; }
+#main-content .mission-archive .project-type { color:#dda28e; }
+#main-content .mission-archive .mission-project-label { color:#839ab4; }
+#main-content .mission-archive .tag-row span { color:#9abbd7; }
+#main-content .mission-archive .mission-detail-link { color:#c4d7eb; border-color:#7892b22b; }
+#main-content .mission-archive .filter-row button { color:#8da1b7; }
+#main-content .mission-archive .filter-row button.active { color:#eab29a; border-color:#bd8068; }
+#main-content .mission-archive .filter-row button:hover { color:#d3e7fa; }
+#main-content .mission-archive .project-controls p { color:#8d9eb2; }
+#main-content .mission-archive .project-controls .button { color:#b9cee1; border-color:#7892b245; background:#11192588; }
+#main-content .mission-archive .project-controls .button:hover { background:#172334; border-color:#7294b56b; }
+#main-content .skill-insight { background:radial-gradient(ellipse at 100% 0,rgb(var(--space-blue-rgb) / .16),transparent 72%),radial-gradient(ellipse at 0 100%,#d8643f0c,transparent 70%),linear-gradient(140deg,#161b27cf,#0c1320df); border-color:#719fc440; }
+#main-content .timeline-content h3 { color:#e2ebf6; }
+#main-content .timeline-content h4 { color:#dca58f; }
+#main-content .timeline-content p { color:#9fadc0; }
+
+/* The certificate artwork stays original; its surrounding gallery joins the sky. */
+#main-content .certificate-card { color:#dce6f1; border-color:#719fc43b; background:#111925; box-shadow:none; }
+#main-content .certificate-image { border-color:#7892b22e; background:radial-gradient(ellipse at 85% 15%,#286ebd1c,transparent 80%),#111d2b; }
+#main-content .certificate-info { background:radial-gradient(ellipse at 0 100%,#d8643f0b,transparent 80%),#101925; }
+#main-content .certificate-info h3 { color:#dce6f1; font-size:15px; font-weight:500; }
+#main-content .certificate-info > span { color:#d49b85; font-size:9px; }
+#main-content .certificate-controls p { color:#8d9eb2; }
+#main-content .certificate-toggle { color:#b7cce0; }
+#main-content .certificate-toggle:hover { color:#ebbaa3; }
+#main-content .credly-profile-link { color:#a9c7e0; }
+#main-content .achievement-card { background:linear-gradient(140deg,#161b27c9,#0c1320ed); border-color:#7892b22e; box-shadow:none; }
+#main-content .achievement-info h3 { color:#e1ebf7; font-weight:600; }
+#main-content .achievement-info p { color:#9cacc0; }
+#main-content .achievement-meta { color:#829bb4; border-color:#7892b223; }
+#main-content :is(.certificate-card,.achievement-card)::before,
+#main-content :is(.certificate-card,.achievement-card)::after { display:none; }
+#main-content .contact-form-wrap { background:radial-gradient(ellipse at 100% 0,rgb(var(--space-blue-rgb) / .16),transparent 70%),radial-gradient(ellipse at 0 100%,#d8643f10,transparent 70%),linear-gradient(140deg,#161b27e6,#0c1320ed); border-color:#719fc44a; }
+#main-content .contact-form-wrap::before { width:32px; height:1px; background:#cb947f; }
+#main-content .contact-form-wrap h3 { color:#e3ecf7; font-weight:600; }
+#main-content .contact-form-wrap label { color:#91a5bc; font-size:10px; }
+#main-content .contact-form-wrap :is(input,textarea) { color:#dbe7f4; background:#0c131e; border-color:#7892b236; border-radius:6px; }
+#main-content .contact-form-wrap :is(input,textarea)::placeholder { color:#75879e; }
+#main-content .contact-links a > span:first-child { background:#14203177; color:#d7a28c; border-color:#7892b238; }
+#main-content .contact-links a:nth-child(odd) > span:first-child { background:#142b3b99; color:#8fc4ed; border-color:#6b9dc44d; }
+#main-content .contact-links a b { color:#cedbed; font-weight:500; }
+#main-content .contact-links a small { color:#8ea1b9; }
+#main-content .contact-quote blockquote { color:#b6c7d9; }
+
+@media (hover:hover) and (pointer:fine) {
+ #main-content :is(.project-card,.certificate-card,.achievement-card):hover { border-color:#7296b654; box-shadow:0 10px 28px #0002; }
+ #main-content .mission-archive .project-card:not(.is-pending):hover { transform:translateY(-2px); }
+}
+@media (max-width:700px) {
+ #main-content .about-photo { max-width:310px; }
+ #main-content .section-heading { margin-bottom:30px; }
+ #main-content .section-heading h2 { font-size:30px; }
+ #main-content .section-heading p { font-size:14px; }
+ #main-content .section-heading .eyebrow { font-size:9px; }
+ #main-content .mission-archive .project-info { padding:21px; }
+ #main-content .mission-archive .project-info h3 { font-size:20px; }
+ #main-content .certificate-info { padding:15px; }
+ #main-content .certificate-info h3 { font-size:13px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ #main-content .mission-archive .project-card:not(.is-pending):hover { transform:none; }
+}

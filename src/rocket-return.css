@@ -1,0 +1,51 @@
+.back-top.rocket-return {
+  width: 52px; height: 52px; right: 22px; bottom: 22px;
+  color: #e7b09b; background: radial-gradient(circle closest-side,#101620ed 80%,transparent 84%); mix-blend-mode: normal;
+  border: 0;
+  box-shadow: none;
+  isolation: isolate; overflow: visible;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.rocket-return .back-top-ring { padding: 3px; }
+.rocket-return .back-top-track { stroke: #b6b0c7; opacity: .3; }
+.rocket-return .back-top-progress { stroke: #e7b09b; }
+.back-top.rocket-return:focus-visible { outline:none; }
+.rocket-return:focus-visible .back-top-track { opacity:1; stroke:#c0e0f5; stroke-width:2.4; }
+.rocket-art { position: absolute; top: 7px; left: 11px; width: 30px; height: 40px; pointer-events: none; }
+.return-rocket { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: visible; }
+.rocket-body { transform-box: fill-box; transform-origin: center; }
+.rocket-exhaust { opacity: 0; transform-box: fill-box; transform-origin: center top; transition: opacity .2s ease; }
+.rocket-wake { position: absolute; z-index: 0; top: 29px; left: calc(50% - 2px); width: 4px; height: 0; opacity: 0; border-radius: 50%; background: linear-gradient(#f6d5b8, #90bad780 22%, #91b7ed2b 60%, transparent); box-shadow: 0 0 12px #9daee530; }
+.rocket-return-label { position: absolute; right: calc(100% + 12px); top: 50%; translate: 6px -50%; padding: 9px 12px; border: 1px solid #a597b13d; border-radius: 20px; background: #101620f2; color: #ece2ef; font: 11px/1.4 var(--mono); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .25s ease, translate .3s var(--ease-out); }
+.rocket-return[data-ready] .rocket-return-label,
+.rocket-return:focus-visible .rocket-return-label { opacity: 1; translate: 0 -50%; pointer-events: auto; }
+.rocket-return[data-phase='flying'] .rocket-return-label { opacity: 0; }
+.back-top.rocket-return[data-phase='flying'] { background: transparent; box-shadow: none; }
+.rocket-return[data-phase='igniting'] .rocket-exhaust,
+.rocket-return[data-phase='flying'] .rocket-exhaust { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .back-top.rocket-return:hover { transform: none; background: radial-gradient(circle closest-side,#1b2938 80%,transparent 84%); }
+  .rocket-return:hover .rocket-return-label { opacity: 1; translate: 0 -50%; pointer-events: auto; }
+  .rocket-return[data-phase='idle']:hover .rocket-exhaust { opacity: .6; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rocket-return[data-ready][data-phase='idle'] .rocket-art { animation: rocket-await 3.2s ease-in-out infinite; }
+  .rocket-return[data-phase='igniting'] .rocket-body { animation: rocket-rumble .09s linear infinite; }
+  .rocket-return[data-phase='igniting'] .rocket-exhaust { animation: rocket-throttle .12s ease-in-out infinite alternate; }
+  .rocket-return[data-phase='flying'] .rocket-art { animation: rocket-takeoff var(--rocket-flight-duration, 2050ms) cubic-bezier(.6, 0, .8, .5) .08s both; }
+  .rocket-return[data-phase='flying'] .rocket-exhaust { animation: rocket-throttle .1s ease-in-out infinite alternate; }
+  .rocket-return[data-phase='flying'] .rocket-wake { animation: rocket-trail var(--rocket-flight-duration, 2050ms) ease-out both; }
+}
+@keyframes rocket-await { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes rocket-rumble { 0%,100% { transform: translateX(-.45px) rotate(-1deg); } 50% { transform: translateX(.45px) rotate(1deg); } }
+@keyframes rocket-throttle { from { transform: scaleY(.85); } to { transform: scaleY(1.25); } }
+@keyframes rocket-takeoff { 0% { transform: translateY(0) scale(1); } 18% { transform: translateY(-12px) scale(1.04); } 100% { transform: translateY(calc(-100svh - 90px)) scale(.7); } }
+@keyframes rocket-trail { 0% { height: 0; opacity: 0; } 15% { height: 45px; opacity: .8; } 75% { height: 160px; opacity: .6; } 100% { height: 200px; opacity: 0; } }
+@media (max-width: 600px) {
+  .back-top.rocket-return { width: 48px; height: 48px; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); }
+  .rocket-art { top: 5px; left: 9px; }
+  .rocket-return-label { right: calc(100% + 9px); font-size: 10px; padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-top.rocket-return, .rocket-return *, .rocket-return *::after { animation: none !important; transition: none !important; }
+}
