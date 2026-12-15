@@ -6,8 +6,7 @@
 #main-content .hero:is([data-entry='revealing'],[data-entry='arrived']) { animation:interior-film-arrive 2.4s cubic-bezier(.4,0,.2,1) both; }
 @keyframes interior-film-arrive { from { opacity:0; } to { opacity:1; } }
 #main-content .hero h1 { font-family:'Manrope',Arial,sans-serif; font-size:clamp(38px,4.4vw,65px); font-weight:500; line-height:1.12; letter-spacing:-.045em; word-spacing:normal; -webkit-text-stroke:0; }
-#main-content .hero h1 > span { background:linear-gradient(110deg,#f1f5f9 10%,#b9d3e6 90%); background-clip:text; -webkit-background-clip:text; }
-#main-content .hero-greeting { color:#c4d0db; font-size:clamp(17px,1.6vw,22px); }
+#main-content .hero h1 > span { padding-bottom:.18em; margin-bottom:-.18em; background:linear-gradient(110deg,#f1f5f9 10%,#b9d3e6 90%); background-clip:text; -webkit-background-clip:text; }#main-content .hero-greeting { color:#c4d0db; font-size:clamp(17px,1.6vw,22px); }
 #main-content .hero-text { max-width:550px; color:#b7c3cf; font-size:clamp(15px,1.4vw,18px); line-height:1.9; }
 #main-content .hero-actions .button { border-radius:3px; font-size:13px; min-height:48px; }
 #main-content .hero-actions .button-primary { background:radial-gradient(ellipse 100% 200% at -10% 45%,#ffb07870 0%,#ff8b4440 35%,transparent 80%),linear-gradient(90deg,#ff5927 0%,#f7794b 38%,#e69173 82%); color:#10151c; box-shadow:0 8px 30px #0002; }
