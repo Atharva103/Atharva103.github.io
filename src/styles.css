@@ -1891,8 +1891,6 @@ button { border: 0; }
 }
 
 @media (max-width: 600px) {
-  .hero { align-items: center; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
-  .hero-grid { transform: translateY(-36px); }
   .hero::before {
     background: linear-gradient(to bottom, transparent 54%, #0c0808ae 100%), var(--hero-ambient), var(--hero-shade);
   }
@@ -2071,7 +2069,9 @@ button { border: 0; }
 
   .site-header.is-home-active { border-color: transparent; box-shadow: none;}
 
-  .hero-grid { transform: translateY(-12px);}
+  .hero {align-items: start; padding-top: calc(var(--header-height) + 16px);}
+
+  .hero-grid {align-self: start; padding-top: 0; transform: none;}
 
   .hero-greeting { margin-bottom: 35px;}
 
