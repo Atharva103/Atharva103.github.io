@@ -981,7 +981,7 @@ function App() {
 
     <footer className="site-footer"><div className="shell footer-inner">
       <a className="brand" href="#home" aria-label="Atharva — back to top"><span>atharva</span><b>.</b></a>
-      <p>Building intelligent things with care.</p><span className="footer-year-desktop">© {new Date().getFullYear()} Atharva Lokhande</span><span className="footer-year-mobile">© 2027 Atharva Lokhande</span>
+      <p>Building intelligent things with care.</p><span className="footer-year-desktop">© {new Date().getFullYear()} Atharva Lokhande</span><span className="footer-year-mobile">© {new Date().getFullYear()} Atharva Lokhande</span>
     </div></footer>
     <RocketReturn progressRing={progressRing} visible={showTop} atEnd={atPageEnd} />
     {selectedDetail && <DetailDialog item={selectedDetail} onClose={() => setSelectedDetail(null)} />}
