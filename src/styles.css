@@ -2073,13 +2073,13 @@ button { border: 0; }
 
   .hero-grid { transform: translateY(-12px);}
 
-  .hero-greeting { margin-bottom: 24px;}
+  .hero-greeting { margin-bottom: 30px;}
 
-  .hero h1 { margin-bottom: 30px; }
+  .hero h1 { margin-bottom: 35px; }
 
-  .hero-actions { margin-top: 30px; }
+  .hero-actions { margin-top: 35px; }
 
-  .hero-socials { margin-top: 32px;}
+  .hero-socials { margin-top: 38px;}
 }
 
 @media (prefers-reduced-motion: reduce) {
