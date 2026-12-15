@@ -1891,7 +1891,8 @@ button { border: 0; }
 }
 
 @media (max-width: 600px) {
-  .hero { align-items: start; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .hero { align-items: center; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .hero-grid { transform: translateY(-36px); }
   .hero::before {
     background: linear-gradient(to bottom, transparent 54%, #0c0808ae 100%), var(--hero-ambient), var(--hero-shade);
   }
