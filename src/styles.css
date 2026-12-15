@@ -2068,7 +2068,20 @@ button { border: 0; }
   .site-footer .footer-inner .brand { grid-column:1; grid-row:2; transform:translateY(-14px); }
   .site-footer .footer-year-desktop { display:none; }
   .site-footer .footer-year-mobile { display:block; grid-column:3; grid-row:2; justify-self:end; font:8px/1.35 var(--mono); white-space:nowrap; transform:translateY(-14px); }
+
+  .site-header.is-home-active { border-color: transparent; box-shadow: none;}
+
+  .hero-grid { transform: translateY(-12px);}
+
+  .hero-greeting { margin-bottom: 24px;}
+
+  .hero h1 { margin-bottom: 30px; }
+
+  .hero-actions { margin-top: 30px; }
+
+  .hero-socials { margin-top: 32px;}
 }
+
 @media (prefers-reduced-motion: reduce) {
   .living-starfield { display: none; }
   .cosmic-atmosphere, .sky-point { animation: none !important; }
