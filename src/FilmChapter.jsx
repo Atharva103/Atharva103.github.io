@@ -5,7 +5,8 @@ export default function FilmChapter({ index, title, label, target }) {
   useEffect(()=>{
     const node=ref.current,motion=matchMedia('(prefers-reduced-motion: reduce)');let frame=0,visible=false;
     const draw=()=>{frame=0;if(motion.matches)return;const r=node.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));
-      const enter=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.7))),exit=Math.max(0,Math.min(1,(p-.5)/.33));
+      const viewport=node.querySelector('.film-stage')?.getBoundingClientRect().height||document.documentElement.clientHeight;
+      const enter=Math.max(0,Math.min(1,(viewport-r.top)/(viewport*.7))),exit=Math.max(0,Math.min(1,(p-.5)/.33));
       node.style.setProperty('--film-opacity',String(Math.min(1,enter*1.4)*(1-exit)));
       node.style.setProperty('--film-scale',String(.84+enter*.16+exit*.19));
       node.style.setProperty('--film-y',`${(1-enter)*35-exit*40}px`);
