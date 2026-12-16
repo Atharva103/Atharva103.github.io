@@ -84,11 +84,7 @@ export default function LifePortfolio({pendingLaunch=false}){
   });
  };
 
- const launch=()=>{
-   try{sessionStorage.removeItem('atharva-universe-entered');}catch{/* Optional session preference. */}
-   history.pushState(null,'','#home');
-   window.dispatchEvent(new Event('hashchange'));
- };
+ const launch=()=>{try{sessionStorage.removeItem('atharva-universe-entered');}catch{/* Optional session preference. */}history.replaceState(null,'',`${location.pathname}${location.search}#home`);window.dispatchEvent(new Event('hashchange'));};
 
  const tech=()=>{
   try{
@@ -224,7 +220,7 @@ export default function LifePortfolio({pendingLaunch=false}){
        <button type="button" onClick={()=>setThoughtOpen(true)}>ANONYMOUS NOTE &#8599;</button>
       </div>
       <div>
-       <button onClick={launch}>BACK TO SPACE <span aria-hidden="true">&#8599;</span></button>
+       <button type="button" onClick={launch}>BACK TO SPACE <span aria-hidden="true">&#8599;</span></button>
       </div>
       <small>&copy; 2027 Atharva Lokhande</small>
      </footer>
