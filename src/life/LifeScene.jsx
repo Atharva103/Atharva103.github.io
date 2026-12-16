@@ -318,9 +318,9 @@ export default function LifeScene(){
    world.style.setProperty('--life-intro-visibility',String(reduced.matches?1:1-smooth(viewportHeight()*.02,introExit,travelled)));
    // Keep the opening ridge and subjects higher in the visible phone frame.
    // The mountain geometry and desktop camera remain unchanged.
-   const pitch=(mobile?.085:.13)+up*1.12;
+   const pitch=(mobile?.055:.13)+up*1.12;
    const cameraZ=isLifePhone()?9:6;
-   const eyeY=1.25+up*(mobile?.25:.45);
+   const eyeY=(mobile?.8:1.25)+up*(mobile?.25:.45);
    camera.position.set(px,eyeY,cameraZ);
    camera.lookAt(px*2+Math.sin(px)*4,eyeY+Math.tan(pitch+py)*100,cameraZ-100);
    sky.position.copy(camera.position);skyMat.uniforms.night.value=night;skyMat.uniforms.time.value=time;
