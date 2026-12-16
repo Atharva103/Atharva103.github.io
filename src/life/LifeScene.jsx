@@ -344,7 +344,6 @@ export default function LifeScene(){
   layoutObserver.observe(world);
   const viewportObserver=new ResizeObserver(resize);
   viewportObserver.observe(mount);
-  window.visualViewport?.addEventListener('resize',resize,{passive:true});
   resize();
   progress=target;sync();
   window.addEventListener('resize',resize);
@@ -352,7 +351,7 @@ export default function LifeScene(){
   window.addEventListener('pointermove',pointer,{passive:true});
   document.addEventListener('visibilitychange',sync);
   reduced.addEventListener('change',sync);
-  return()=>{alive=false;layoutObserver.disconnect();viewportObserver.disconnect();cancelAnimationFrame(frame);world.style.removeProperty('--life-intro-visibility');window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',resize);window.removeEventListener('scroll',readScroll);window.removeEventListener('pointermove',pointer);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);disposables.forEach(item=>item.dispose?.());renderer.dispose();renderer.domElement.remove();};
+  return()=>{alive=false;layoutObserver.disconnect();viewportObserver.disconnect();cancelAnimationFrame(frame);world.style.removeProperty('--life-intro-visibility');window.removeEventListener('resize',resize);window.removeEventListener('scroll',readScroll);window.removeEventListener('pointermove',pointer);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);disposables.forEach(item=>item.dispose?.());renderer.dispose();renderer.domElement.remove();};
  },[]);
  return <div ref={host} className="life-scene" role="img" aria-label="Atharva stands beside a black Scorpio N, watching the sunset over a city valley. Wind moves the grass, leaves and clouds. Scrolling tilts the view into the stars, then returns to the same hilltop at night."/>;
 }
