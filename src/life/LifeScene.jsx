@@ -311,7 +311,7 @@ export default function LifeScene(){
    world.style.setProperty('--life-intro-visibility',String(reduced.matches?1:1-smooth(viewportHeight()*.02,introExit,travelled)));
    const pitch=(mobile?.075:.13)+up*1.12;
    const cameraZ=isLifePhone()?9:6;
-   const eyeY=(mobile?1.03:1.25)+up*.25;
+   const eyeY=(mobile?1.03:1.25)+up*.45;
    camera.position.set(px,eyeY,cameraZ);
    camera.lookAt(px*2+Math.sin(px)*4,eyeY+Math.tan(pitch+py)*100,cameraZ-100);
    sky.position.copy(camera.position);skyMat.uniforms.night.value=night;skyMat.uniforms.time.value=time;
