@@ -51,17 +51,15 @@ export default function LifeScene(){
    const rect=mount.getBoundingClientRect();
    sceneWidth=Math.max(1,Math.round(rect.width||document.documentElement.clientWidth||innerWidth));
    sceneHeight=Math.max(1,Math.round(rect.height||viewportHeight()));
-   // Chrome's 100lvh includes space hidden behind its toolbar. Frame the
-   // opening against the visible viewport, then keep that projection fixed
-   // while the toolbar collapses. The canvas still overdraws below it.
-   viewHeight=mobile?Math.max(1,Math.min(sceneHeight-120,Math.round(window.visualViewport?.height||innerHeight))):sceneHeight;
+   // The large viewport stays stable while mobile browser bars collapse.
+   viewHeight=mobile?Math.max(1,sceneHeight-120):sceneHeight;
   };
   measureScene();
   // A broader level shelf separates the phone foreground from the drop.
   const ground=z=>hillHeight(z,mobile?6:3);
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch{mount.dataset.fallback='true';return;}
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.4));renderer.setSize(sceneWidth,sceneHeight,false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.1:1.4));renderer.setSize(sceneWidth,sceneHeight,false);
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.375;renderer.setClearColor('#0a1928');mount.appendChild(renderer.domElement);
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(47,sceneWidth/viewHeight,.1,5000);
   const disposables=[],keep=thing=>{disposables.push(thing);return thing;},ambientClock={value:0};
@@ -305,13 +303,13 @@ export default function LifeScene(){
   layoutReady=true;};
   const tick=now=>{
    frame=0;if(!alive||document.hidden)return;
-   // Keep camera movement in step with native touch scrolling. Only idle
-   // ambient scenery is capped on phones; active scrolling can use 60 fps.
+   // Keep camera movement in step with native touch scrolling. A lighter
+   // mobile render lets idle wind and clouds update smoothly between swipes.
    const moving=Math.abs(target-progress)>.00005;
-   if(mobile&&!moving&&last&&now-last<32){frame=requestAnimationFrame(tick);return;}
+   if(mobile&&!moving&&last&&now-last<22){frame=requestAnimationFrame(tick);return;}
    const dt=last?Math.min(.06,(now-last)/1000):0;last=now;
    if(!reduced.matches&&document.documentElement.dataset.lifeStill!=='true')time+=dt;
-   const ease=reduced.matches?1:1-Math.exp(-dt*7);progress+=(target-progress)*ease;px+=(tx-px)*ease;py+=(ty-py)*ease;
+   const ease=reduced.matches?1:1-Math.exp(-dt*(mobile?9:7));progress+=(target-progress)*ease;px+=(tx-px)*ease;py+=(ty-py)*ease;
    if(Math.abs(target-progress)<.00001)progress=target;
    const travelled=progress*scrollRange;
    const up=smooth(liftStart,liftEnd,travelled)*(1-smooth(.82,1,progress));
