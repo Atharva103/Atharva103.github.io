@@ -66,7 +66,7 @@
  14%,88%{opacity:1;transform:translateY(0);}
  100%{opacity:0;transform:translateY(-8px);}
 }
-.life-hero{position:relative;min-height:100svh;padding:19svh 6vw 8svh;margin-bottom:16svh;}
+.life-hero { padding: 14svh 5vw 8svh; min-height: 100dvh; margin-bottom: 0;}
 .life-hand,.life-world h1,.life-world h2,.life-world h3{font-family:LifeHand,cursive;font-weight:400;letter-spacing:0;line-height:1.08;}
 .life-greeting{font-size:clamp(30px,3.3vw,45px);margin:0 0 9px;}
 .life-world h1{font-size:clamp(90px,11.5vw,160px);margin:0 0 25px;color:var(--life-cream);background:none;-webkit-text-fill-color:initial;}
