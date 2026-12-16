@@ -51,9 +51,10 @@ export default function LifeScene(){
    const rect=mount.getBoundingClientRect();
    sceneWidth=Math.max(1,Math.round(rect.width||document.documentElement.clientWidth||innerWidth));
    sceneHeight=Math.max(1,Math.round(rect.height||viewportHeight()));
-   // Keep the local phone framing; render the extra canvas below it so
-   // Chrome's collapsing toolbar cannot expose an empty strip.
-   viewHeight=mobile?Math.max(1,sceneHeight-120):sceneHeight;
+   // Chrome's 100lvh includes space hidden behind its toolbar. Frame the
+   // opening against the visible viewport, then keep that projection fixed
+   // while the toolbar collapses. The canvas still overdraws below it.
+   viewHeight=mobile?Math.max(1,Math.min(sceneHeight-120,Math.round(window.visualViewport?.height||innerHeight))):sceneHeight;
   };
   measureScene();
   // A broader level shelf separates the phone foreground from the drop.
