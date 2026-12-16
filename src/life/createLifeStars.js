@@ -33,13 +33,13 @@ export function createLifeStars({keep,mobile,clock}){
     level=tier;tint=color;
     vec3 world=(modelMatrix*vec4(position,1.)).xyz;
     float altitude=normalize(world-cameraPosition).y;
-    float boundary=mix(.38,-.10,night)-tier*.065*(1.-night);
-    float dusk=smoothstep(boundary,boundary+.42,altitude);
+    float boundary=mix(.10,-.10,night)-tier*.065*(1.-night);
+    float dusk=smoothstep(boundary,boundary+.35,altitude);
     float phase=seed*170.;
     float flicker=sin(time*(.32+seed*.38)+phase)*sin(time*.19+phase*.37);
     float amplitude=tier<.5?.12:tier<1.5?.23:.32;
     float energy=tier<.5?.18+pow(seed,3.)*.48:tier<1.5?.85+seed*.65:1.4+seed*.6;
-    visibility=energy*(1.+flicker*amplitude)*dusk*mix(.10,1.,sqrt(night));
+    visibility=energy*(1.+flicker*amplitude)*dusk*mix(.25,1.,sqrt(night));
     float diameter=tier<.5?3.:tier<1.5?9.:20.;
     radius=diameter*.5;gl_PointSize=diameter*pixelRatio;
     gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
