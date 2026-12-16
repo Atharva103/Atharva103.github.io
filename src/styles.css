@@ -246,9 +246,6 @@ button { border: 0; }
   pointer-events: none;
   transform: translateY(var(--timeline-tip, var(--timeline-start, 0px)));
 }
-@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  .timeline-flight { transition: transform 90ms linear; }
-}
 .timeline-flight::before {
   position: absolute;
   left: 50%;
@@ -806,7 +803,7 @@ button { border: 0; }
   .achievement-card.is-pending .achievement-image:not(.is-logo) img,
   .certificate-card.is-pending .certificate-image img { transform: scale(1.02); }
   .shell { width: calc(100% - 36px); }
-  .hero { min-height: 100svh; padding: calc(var(--header-height) + 30px) 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .hero { min-height: 100svh; min-height: 100dvh; padding: calc(var(--header-height) + 30px) 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
   .hero-grid { padding-top: 0; transform: none; }
   .hero-copy { margin-inline-start: 0; }
   .hero-portrait { --portrait-height: clamp(520px, 76svh, 740px); background-position: calc(80% + 10px) calc(50% + 20px); filter: saturate(.72) brightness(.96); }
@@ -2095,5 +2092,3 @@ button { border: 0; }
 @media (hover:hover) and (pointer:fine) {
  .project-card:hover,.certificate-card:hover { border-color:#91b9dc; }
 }
-
-
