@@ -12,8 +12,8 @@ export default function LifePortfolio({pendingLaunch=false}){
 
  useEffect(()=>{
   const sync=()=>{
-   const height=document.querySelector('.life-scene')?.clientHeight||document.documentElement.clientHeight;
-   const end=scrollY+height>=document.documentElement.scrollHeight-32;
+   const height=document.documentElement.clientHeight;
+   const end=scrollY+height>=document.documentElement.scrollHeight-24;
    setAtEnd(end);
   };
   window.addEventListener('scroll',sync,{passive:true});

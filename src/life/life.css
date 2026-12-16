@@ -5,6 +5,7 @@
  .life-world[data-ending] .life-contact>.life-links{top:-48px;}
 }
 .life-world .life-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:end;align-items:center;gap:12px;}
+@media(min-width:701px) and (pointer:fine){.life-world .life-footer{padding-bottom:24px;}}
 .life-world .life-footer>div{grid-column:2;grid-row:1;justify-content:flex-end;font-size:9px;}
 .life-world .life-footer>.life-links{grid-column:1 / -1;grid-row:1;justify-content:flex-start;top:0;gap:0 22px;}
 .life-world .life-footer small{grid-column:1;grid-row:1;font-size:9px;}

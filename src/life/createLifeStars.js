@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // Mostly distant pinpoints, a small middle layer, and rare brighter anchors.
 // One draw call; all motion shares the scene's pausable clock.
 export function createLifeStars({keep,mobile,clock}){
- const count=mobile?10000:18000,upperCount=mobile?270:520;
+ const count=mobile?10000:18000,upperCount=mobile?3600:6000;
  const positions=new Float32Array((count+upperCount)*3),colours=new Float32Array((count+upperCount)*3);
  const tiers=new Float32Array(count+upperCount),seeds=new Float32Array(count+upperCount);
  const random=n=>{const a=Math.sin(n*91.173+37.619)*43758.5453;return a-Math.floor(a);};
@@ -20,7 +20,7 @@ export function createLifeStars({keep,mobile,clock}){
  // Fill only the high sky; the original field and its night behaviour stay intact.
  for(let j=0;j<upperCount;j++){
   const i=count+j,azimuth=random(j+4301)*Math.PI*2;
-  const elevation=.72+random(j+4703)*.265;
+  const elevation=.32+random(j+4703)*.60;
   const span=Math.sqrt(1-elevation*elevation),distance=3300+random(j+5099)*900;
   positions.set([Math.cos(azimuth)*span*distance,elevation*distance,Math.sin(azimuth)*span*distance],i*3);
   tiers[i]=0;seeds[i]=.65+random(j+5441)*.35;
