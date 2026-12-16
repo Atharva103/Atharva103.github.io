@@ -309,7 +309,7 @@ export default function LifeScene(){
    const night=smooth(liftStart/scrollRange,.72,progress);
    const introExit=Math.max(viewportHeight()*.1,liftStart-viewportHeight()*.06);
    world.style.setProperty('--life-intro-visibility',String(reduced.matches?1:1-smooth(viewportHeight()*.02,introExit,travelled)));
-   const pitch=.13+up*1.12;
+   const pitch=(mobile?.075:.13)+up*1.12;
    const cameraZ=isLifePhone()?9:6;
    camera.position.set(px,1.25+up*.25,cameraZ);
    camera.lookAt(px*2+Math.sin(px)*4,1.25+up*.25+Math.tan(pitch+py)*100,cameraZ-100);
