@@ -282,18 +282,18 @@ export default function LifeScene(){
    target=Math.max(0,Math.min(1,scrollY/scrollRange));
   };
   const pointer=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/sceneWidth-.5)*.08;ty=(e.clientY/viewportHeight()-.5)*.025;}};
-  const resize=()=>{
-   measureScene();
-   camera.aspect=sceneWidth/sceneHeight;
-   camera.updateProjectionMatrix();
-   renderer.setSize(sceneWidth,sceneHeight,false);
-   foreground.layout(sceneWidth,ground);
-   frameTree();
-   frameRightTown();
-   phoneVillage.visible=isLifePhone();
-   measureOpening();
-   readScroll();
-  };
+  let layoutReady=false;
+  const resize=()=>{const previousWidth=sceneWidth,previousHeight=sceneHeight; measureScene(); if(layoutReady&&mobile&&sceneWidth===previousWidth){sceneHeight=previousHeight; readScroll(); return;}
+  camera.aspect=sceneWidth/sceneHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(sceneWidth,sceneHeight,false);
+  foreground.layout(sceneWidth,ground);
+  frameTree();
+  frameRightTown();
+  phoneVillage.visible=isLifePhone();
+  measureOpening();
+  readScroll();
+  layoutReady=true;};
   const tick=now=>{
    frame=0;if(!alive||document.hidden)return;
    // Keep camera movement in step with native touch scrolling. Only idle
