@@ -311,8 +311,9 @@ export default function LifeScene(){
    world.style.setProperty('--life-intro-visibility',String(reduced.matches?1:1-smooth(viewportHeight()*.02,introExit,travelled)));
    const pitch=(mobile?.075:.13)+up*1.12;
    const cameraZ=isLifePhone()?9:6;
-   camera.position.set(px,1.25+up*.25,cameraZ);
-   camera.lookAt(px*2+Math.sin(px)*4,1.25+up*.25+Math.tan(pitch+py)*100,cameraZ-100);
+   const eyeY=(mobile?1.03:1.25)+up*.25;
+   camera.position.set(px,eyeY,cameraZ);
+   camera.lookAt(px*2+Math.sin(px)*4,eyeY+Math.tan(pitch+py)*100,cameraZ-100);
    sky.position.copy(camera.position);skyMat.uniforms.night.value=night;skyMat.uniforms.time.value=time;
    // Preserve the desktop sun. Portrait staging moves the figure left, so
    // keep the sun on his gaze side rather than behind his right shoulder.
