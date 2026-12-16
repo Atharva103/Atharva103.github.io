@@ -40,7 +40,7 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
       const flight = now => {
         started ??= now;
         const t = Math.min(1, (now - started) / duration);
-        const eased = t * t * t * (t * (t * 6 - 15) + 10);
+        const eased = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         window.scrollTo({ top: startY.current * (1 - eased), behavior: 'instant' });
         if (t < 1) frame = requestAnimationFrame(flight);
         else { home(); stop(); }
@@ -65,9 +65,7 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
     launchSound.current = playRocketLaunchSound(reduced ? .7 : 1.83 + Math.min(.55, scrollY * .000035));
     if (reduced) { home(); return; }
     startY.current = scrollY;
-    setFlightDuration(matchMedia('(max-width: 600px)').matches
-      ? 1850 + Math.min(350, startY.current * .02)
-      : 2050 + Math.min(650, startY.current * .035));
+    setFlightDuration(2050 + Math.min(650, startY.current * .035));
     setPhase('igniting');
   };
   return <a className="back-top rocket-return" href="#home" onClick={launch}
