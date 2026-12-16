@@ -32,7 +32,7 @@
   .rocket-return[data-ready][data-phase='idle'] .rocket-art { animation: rocket-await 3.2s ease-in-out infinite; }
   .rocket-return[data-phase='igniting'] .rocket-body { animation: rocket-rumble .09s linear infinite; }
   .rocket-return[data-phase='igniting'] .rocket-exhaust { animation: rocket-throttle .12s ease-in-out infinite alternate; }
-  .rocket-return[data-phase='flying'] .rocket-art { animation: rocket-takeoff var(--rocket-flight-duration, 2050ms) cubic-bezier(.6, 0, .8, .5) .08s both; }
+  .rocket-return[data-phase='flying'] .rocket-art { animation: rocket-takeoff var(--rocket-flight-duration, 2050ms) cubic-bezier(.44, 0, .56, 1) both; }
   .rocket-return[data-phase='flying'] .rocket-exhaust { animation: rocket-throttle .1s ease-in-out infinite alternate; }
   .rocket-return[data-phase='flying'] .rocket-wake { animation: rocket-trail var(--rocket-flight-duration, 2050ms) ease-out both; }
 }
