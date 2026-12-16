@@ -46,13 +46,14 @@ export default function LifeScene(){
  const host=useRef(null);
  useEffect(()=>{
   const mount=host.current,reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=isLifePhone();
+  const viewportHeight=()=>mobile?(document.documentElement.clientHeight||window.innerHeight):window.innerHeight;
   // A broader level shelf separates the phone foreground from the drop.
   const ground=z=>hillHeight(z,mobile?6:3);
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch{mount.dataset.fallback='true';return;}
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.4));renderer.setSize(innerWidth,innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.4));renderer.setSize(innerWidth,viewportHeight());
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.375;renderer.setClearColor('#0a1928');mount.appendChild(renderer.domElement);
-  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(47,innerWidth/innerHeight,.1,5000);
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(47,innerWidth/viewportHeight(),.1,5000);
   const disposables=[],keep=thing=>{disposables.push(thing);return thing;},ambientClock={value:0};
   const sunset=createSunsetLighting(scene,keep,mobile);
   const sky=new Sky();sky.scale.setScalar(10000);const skyMat=sky.material;keep(sky.geometry);keep(skyMat);
@@ -217,7 +218,7 @@ export default function LifeScene(){
   const rightTown=new THREE.Points(rightGeometry,rightMaterial);panorama.add(rightTown);
   addTwinkle(rightMaterial,rightGeometry,ambientClock,{amount:.12,speed:.4});
   const frameRightTown=()=>{
-   const halfView=Math.tan(47*Math.PI/360)*(innerWidth/innerHeight),vehicle=foreground.vehicle;
+   const halfView=Math.tan(47*Math.PI/360)*(innerWidth/viewportHeight()),vehicle=foreground.vehicle;
    const cameraZ=isLifePhone()?9:6;
    const visibleEdge=vehicle.position.x+.387*vehicle.geometry.parameters.width*Math.abs(vehicle.scale.x);
    const edge=visibleEdge/((cameraZ-vehicle.position.z)*halfView)+.012;
@@ -237,7 +238,7 @@ export default function LifeScene(){
   const treeBounds=new THREE.Box3().setFromObject(tree.root);
   const frameTree=()=>{
    const phone=isLifePhone(),depth=-7;
-   const halfView=Math.tan(47*Math.PI/360)*(innerWidth/innerHeight);
+   const halfView=Math.tan(47*Math.PI/360)*(innerWidth/viewportHeight());
    if(phone){
     // Preserve the desktop tree/person height relationship in perspective.
     // Fit just this tree, then crop its left canopy rather than miniaturising
@@ -261,21 +262,21 @@ export default function LifeScene(){
   let frame=0,last=0,time=0,progress=0,target=0,px=0,py=0,tx=0,ty=0;
   let scrollRange=1,liftStart=0,liftEnd=1;
   const measureOpening=()=>{
-   scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+   scrollRange=Math.max(1,document.documentElement.scrollHeight-viewportHeight());
    // Let the story enter as the camera begins rising, rather than leaving
    // an empty sky interval between the introduction and the next heading.
    const storyTop=story.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(story).paddingTop);
-   liftStart=Math.max(innerHeight*.2,storyTop-innerHeight);
-   liftEnd=liftStart+innerHeight*.52;
+   liftStart=Math.max(viewportHeight()*.2,storyTop-viewportHeight());
+   liftEnd=liftStart+viewportHeight()*.52;
   };
   const readScroll=()=>{
    // The preloaded Life scene starts beneath a fixed launch wrapper; the
    // document range changes when that wrapper is released after arrival.
-   scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+   scrollRange=Math.max(1,document.documentElement.scrollHeight-viewportHeight());
    target=Math.max(0,Math.min(1,scrollY/scrollRange));
   };
-  const pointer=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*.08;ty=(e.clientY/innerHeight-.5)*.025;}};
-  const resize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);foreground.layout(innerWidth,ground);frameTree();frameRightTown();phoneVillage.visible=isLifePhone();measureOpening();readScroll();};
+  const pointer=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*.08;ty=(e.clientY/viewportHeight()-.5)*.025;}};
+  const resize=()=>{camera.aspect=innerWidth/viewportHeight();camera.updateProjectionMatrix();renderer.setSize(innerWidth,viewportHeight());foreground.layout(innerWidth,ground);frameTree();frameRightTown();phoneVillage.visible=isLifePhone();measureOpening();readScroll();};
   const tick=now=>{
    frame=0;if(!alive||document.hidden)return;
    // Keep camera movement in step with native touch scrolling. Only idle
@@ -289,8 +290,8 @@ export default function LifeScene(){
    const travelled=progress*scrollRange;
    const up=smooth(liftStart,liftEnd,travelled)*(1-smooth(.82,1,progress));
    const night=smooth(liftStart/scrollRange,.72,progress);
-   const introExit=Math.max(innerHeight*.1,liftStart-innerHeight*.06);
-   world.style.setProperty('--life-intro-visibility',String(reduced.matches?1:1-smooth(innerHeight*.02,introExit,travelled)));
+   const introExit=Math.max(viewportHeight()*.1,liftStart-viewportHeight()*.06);
+   world.style.setProperty('--life-intro-visibility',String(reduced.matches?1:1-smooth(viewportHeight()*.02,introExit,travelled)));
    const pitch=.13+up*1.12;
    const cameraZ=isLifePhone()?9:6;
    camera.position.set(px,1.25+up*.25,cameraZ);
@@ -308,7 +309,7 @@ export default function LifeScene(){
    starField.rotation.z=reduced.matches?0:up*.012+time*.000025;
    grassMat.uniforms.time.value=time;grassMat.uniforms.night.value=night;
    foreground.update(time,night,camera,skyMat.uniforms.sunPosition.value,renderer.domElement);tree.update(time,night);stars.update(night,renderer.getPixelRatio());lightMat.opacity=.78+night*.22;
-   meteors.update({night,camera,width:innerWidth,height:innerHeight,enabled:!reduced.matches&&!document.hidden});
+   meteors.update({night,camera,width:innerWidth,height:viewportHeight(),enabled:!reduced.matches&&!document.hidden});
    villageMaterial.opacity=.58+night*.10;
    rightMaterial.opacity=.5+night*.12;
    fog.color.setRGB(.19-night*.184,.09-night*.080,.055-night*.038);fog.density=.0004;
