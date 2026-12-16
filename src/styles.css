@@ -803,7 +803,7 @@ button { border: 0; }
   .achievement-card.is-pending .achievement-image:not(.is-logo) img,
   .certificate-card.is-pending .certificate-image img { transform: scale(1.02); }
   .shell { width: calc(100% - 36px); }
-  .hero { min-height: 100svh; min-height: 100dvh; padding: calc(var(--header-height) + 30px) 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .hero { min-height: 100svh; padding: calc(var(--header-height) + 30px) 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
   .hero-grid { padding-top: 0; transform: none; }
   .hero-copy { margin-inline-start: 0; }
   .hero-portrait { --portrait-height: clamp(520px, 76svh, 740px); background-position: calc(80% + 10px) calc(50% + 20px); filter: saturate(.72) brightness(.96); }
@@ -2093,6 +2093,4 @@ button { border: 0; }
  .project-card:hover,.certificate-card:hover { border-color:#91b9dc; }
 }
 
-@media (max-width: 700px) { html, body, #root { background: #090d14; overscroll-behavior-y: none;}}
 
-@media (max-width: 600px) { #main-content .hero { min-height: 100dvh; } }
