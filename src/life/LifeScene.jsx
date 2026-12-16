@@ -46,9 +46,7 @@ export default function LifeScene(){
  const host=useRef(null);
  useEffect(()=>{
   const mount=host.current,reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=isLifePhone();
-  const viewportHeight=()=>window.innerHeight;
-
-  let sceneWidth=1,sceneHeight=1;
+  let sceneWidth=1,sceneHeight=1; const viewportHeight=()=>sceneHeight||window.innerHeight;
   const measureScene=()=>{
    const rect=mount.getBoundingClientRect();
    sceneWidth=Math.max(1,Math.round(rect.width||document.documentElement.clientWidth||innerWidth));
