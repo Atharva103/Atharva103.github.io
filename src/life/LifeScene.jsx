@@ -46,12 +46,12 @@ export default function LifeScene(){
  const host=useRef(null);
  useEffect(()=>{
   const mount=host.current,reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=isLifePhone();
-  const viewportHeight=()=>mobile?(document.documentElement.clientHeight||window.innerHeight):window.innerHeight;
+  const viewportHeight=()=>window.innerHeight;
   // A broader level shelf separates the phone foreground from the drop.
   const ground=z=>hillHeight(z,mobile?6:3);
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch{mount.dataset.fallback='true';return;}
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.4));renderer.setSize(innerWidth,viewportHeight());
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.4));renderer.setSize(innerWidth,viewportHeight(),false);
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.375;renderer.setClearColor('#0a1928');mount.appendChild(renderer.domElement);
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(47,innerWidth/viewportHeight(),.1,5000);
   const disposables=[],keep=thing=>{disposables.push(thing);return thing;},ambientClock={value:0};
@@ -276,7 +276,7 @@ export default function LifeScene(){
    target=Math.max(0,Math.min(1,scrollY/scrollRange));
   };
   const pointer=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*.08;ty=(e.clientY/viewportHeight()-.5)*.025;}};
-  const resize=()=>{camera.aspect=innerWidth/viewportHeight();camera.updateProjectionMatrix();renderer.setSize(innerWidth,viewportHeight());foreground.layout(innerWidth,ground);frameTree();frameRightTown();phoneVillage.visible=isLifePhone();measureOpening();readScroll();};
+  const resize=()=>{camera.aspect=innerWidth/viewportHeight();camera.updateProjectionMatrix();renderer.setSize(innerWidth,viewportHeight(),false);foreground.layout(innerWidth,ground);frameTree();frameRightTown();phoneVillage.visible=isLifePhone();measureOpening();readScroll();};
   const tick=now=>{
    frame=0;if(!alive||document.hidden)return;
    // Keep camera movement in step with native touch scrolling. Only idle
