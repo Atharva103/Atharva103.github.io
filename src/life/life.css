@@ -176,3 +176,11 @@
  .life-closing .life-last-thought{top:10svh;}
  .life-world[data-ending] .life-contact>h2,.life-world[data-ending] .life-contact>p{visibility:hidden;}
 }
+
+@media (max-width:700px) {
+  .life-world .life-footer { padding-bottom:calc(48px + env(safe-area-inset-bottom, 0px)); }
+  .life-world .life-footer>div:not(.life-footer-social) button {
+    min-height:48px;
+    padding:12px 6px;
+  }
+}
