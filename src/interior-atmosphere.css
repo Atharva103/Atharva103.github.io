@@ -135,3 +135,6 @@
 @media (prefers-reduced-motion:reduce) {
  #main-content .mission-archive .project-card:not(.is-pending):hover { transform:none; }
 }
+@media (max-width:700px) {
+  .universe-background { inset:0 0 auto; height:100lvh; }
+}
