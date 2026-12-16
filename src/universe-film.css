@@ -122,6 +122,7 @@
 .film-footer a { display:flex; gap:12px; align-items:center; min-height:44px; color:#d0dce5; }
 .film-footer a:hover { color:#efaf8e; }
 .section > .film-chapter + .shell { position:relative; margin-top:55px; scroll-margin-top:calc(var(--header-height) + 30px); }
+.film-stage { height:100lvh; }
 @media(max-width:600px) {
  .film-chapter { height:180svh; }
  .film-composition { width:calc(100% - 44px); gap:22px; }
