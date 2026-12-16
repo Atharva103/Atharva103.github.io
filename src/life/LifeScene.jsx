@@ -208,7 +208,7 @@ export default function LifeScene(){
   }
   scene.add(rimGrass);
   const loader=new THREE.TextureLoader();let alive=true;
-  const foreground=createForeground({keep,loader,isAlive:()=>alive,bladeGeometry:bladeGeo,grassMaterial:grassMat,mobile});foreground.layout(sceneWidth,ground);scene.add(foreground.group);
+  const foreground=createForeground({keep,loader,isAlive:()=>alive,bladeGeometry:bladeGeo,grassMaterial:grassMat,mobile});foreground.layout(sceneWidth,ground,sceneHeight);;scene.add(foreground.group);
   // Small settlement only in the exposed valley beyond the SUV's rear edge.
   // Keep the established middle valley and phone light field untouched.
   const rightLamps=Array.from({length:58},(_,i)=>i).filter(i=>rnd(i+8101)>.30);
@@ -287,7 +287,7 @@ export default function LifeScene(){
   camera.aspect=sceneWidth/sceneHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(sceneWidth,sceneHeight,false);
-  foreground.layout(sceneWidth,ground);
+  foreground.layout(sceneWidth,ground,sceneHeight);
   frameTree();
   frameRightTown();
   phoneVillage.visible=isLifePhone();
