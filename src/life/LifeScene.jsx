@@ -19,7 +19,7 @@ const settlementDensity=(x,z,phone=false)=>{
  // Phones show only two small, scattered settlements, with empty land around
  // them. Desktop keeps its existing city layout and density unchanged.
  const built=phone
-  ?Math.max(patch(-145,-820,120,100)*.62,patch(35,-1010,95,115)*.48,patch(165,-760,75,90)*.32)
+  ?Math.max(patch(-95,-1110,85,70)*.70,patch(65,-1310,45,55)*.42)
   :Math.max(patch(-570,-950,260,220),patch(470,-1120,310,180),patch(80,-480,170,130),patch(-800,-440,90,90));
  return smooth(.16,.76,built);
 };
@@ -46,22 +46,13 @@ export default function LifeScene(){
  const host=useRef(null);
  useEffect(()=>{
   const mount=host.current,reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=isLifePhone();
-  let sceneWidth=1,sceneHeight=1,viewHeight=1; const viewportHeight=()=>viewHeight||window.innerHeight;
-  const measureScene=()=>{
-   const rect=mount.getBoundingClientRect();
-   sceneWidth=Math.max(1,Math.round(rect.width||document.documentElement.clientWidth||innerWidth));
-   sceneHeight=Math.max(1,Math.round(rect.height||viewportHeight()));
-   // The large viewport stays stable while mobile browser bars collapse.
-   viewHeight=mobile?Math.max(1,sceneHeight-120):sceneHeight;
-  };
-  measureScene();
   // A broader level shelf separates the phone foreground from the drop.
   const ground=z=>hillHeight(z,mobile?6:3);
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch{mount.dataset.fallback='true';return;}
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.1:1.4));renderer.setSize(sceneWidth,sceneHeight,false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.4));renderer.setSize(innerWidth,innerHeight);
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.375;renderer.setClearColor('#0a1928');mount.appendChild(renderer.domElement);
-  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(47,sceneWidth/viewHeight,.1,5000);
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(47,innerWidth/innerHeight,.1,5000);
   const disposables=[],keep=thing=>{disposables.push(thing);return thing;},ambientClock={value:0};
   const sunset=createSunsetLighting(scene,keep,mobile);
   const sky=new Sky();sky.scale.setScalar(10000);const skyMat=sky.material;keep(sky.geometry);keep(skyMat);
@@ -210,39 +201,34 @@ export default function LifeScene(){
   }
   scene.add(rimGrass);
   const loader=new THREE.TextureLoader();let alive=true;
-  const foreground=createForeground({keep,loader,isAlive:()=>alive,bladeGeometry:bladeGeo,grassMaterial:grassMat,mobile});foreground.layout(sceneWidth,ground,viewHeight);scene.add(foreground.group);
+  const foreground=createForeground({keep,loader,isAlive:()=>alive,bladeGeometry:bladeGeo,grassMaterial:grassMat,mobile});foreground.layout(innerWidth,ground);scene.add(foreground.group);
   // Small settlement only in the exposed valley beyond the SUV's rear edge.
   // Keep the established middle valley and phone light field untouched.
-   const rightLamps=Array.from({length:mobile?46:58},(_,i)=>i).filter(i=>rnd(i+8101)>(mobile?.34:.30));
+  const rightLamps=Array.from({length:58},(_,i)=>i).filter(i=>rnd(i+8101)>.30);
   const rightPositions=new Float32Array(rightLamps.length*3),rightColours=new Float32Array(rightPositions.length);
   rightLamps.forEach((i,index)=>{
-    const brightness=mobile?.20+Math.pow(rnd(i+8131),2)*.62:.35+Math.pow(rnd(i+8131),1.5)*.5;
-    rightColours.set(mobile?[brightness,brightness*(.58+rnd(i+8161)*.16),brightness*(.28+rnd(i+8171)*.10)]:[brightness,brightness*(.64+rnd(i+8161)*.12),brightness*.35],index*3);
+   const brightness=.35+Math.pow(rnd(i+8131),1.5)*.5;
+   rightColours.set([brightness,brightness*(.64+rnd(i+8161)*.12),brightness*.35],index*3);
   });
   const rightGeometry=keep(new THREE.BufferGeometry());
   rightGeometry.setAttribute('position',new THREE.BufferAttribute(rightPositions,3));
   rightGeometry.setAttribute('color',new THREE.BufferAttribute(rightColours,3));
-   const rightMaterial=keep(new THREE.PointsMaterial({size:mobile?.95:.9,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:mobile?.56:.5,depthWrite:false,fog:false,toneMapped:false,blending:THREE.AdditiveBlending}));
+  const rightMaterial=keep(new THREE.PointsMaterial({size:.9,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.5,depthWrite:false,fog:false,toneMapped:false,blending:THREE.AdditiveBlending}));
   const rightTown=new THREE.Points(rightGeometry,rightMaterial);panorama.add(rightTown);
   addTwinkle(rightMaterial,rightGeometry,ambientClock,{amount:.12,speed:.4});
   const frameRightTown=()=>{
-   const halfView=Math.tan(47*Math.PI/360)*(sceneWidth/viewHeight),vehicle=foreground.vehicle;
+   const halfView=Math.tan(47*Math.PI/360)*(innerWidth/innerHeight),vehicle=foreground.vehicle;
    const cameraZ=isLifePhone()?9:6;
    const visibleEdge=vehicle.position.x+.387*vehicle.geometry.parameters.width*Math.abs(vehicle.scale.x);
    const edge=visibleEdge/((cameraZ-vehicle.position.z)*halfView)+.012;
-    rightTown.visible=mobile?edge<1.055:edge<.98;
+   rightTown.visible=!isLifePhone()&&edge<.98;
    if(!rightTown.visible)return;
    rightLamps.forEach((i,index)=>{
-     const depthBand=Math.floor(rnd(i+8191)*4);
-     const z=mobile?[-430,-610,-820,-1040][depthBand]+(rnd(i+8201)-.5)*[100,130,150,150][depthBand]:-1220-rnd(i+8191)*350;
-     const along=rnd(i+8221),clumped=along<.48?along*.7:.56+(along-.48)*.85;
-     const start=Math.min(.99,Math.max(-.98,edge+.012));
-     const width=Math.max(.008,1.055-start);
-     const group=rnd(i+8221),neighborhood=group<.48?.18:group<.79?.58:.88;
-     const jitter=(rnd(i+8231)-.5)*(group<.48?.28:group<.79?.34:.20);
-     const heading=mobile?start+width*Math.max(0,Math.min(1,neighborhood+jitter)):edge+(1.025-edge)*clumped;
+    const z=-1220-rnd(i+8191)*350;
+    const along=rnd(i+8221),clumped=along<.48?along*.7:.56+(along-.48)*.85;
+    const heading=edge+(1.025-edge)*clumped;
     const x=heading*halfView*(cameraZ-z);
-     rightPositions.set([x,valleyHeight(x,z)+(mobile?.18+rnd(i+8241)*.22:.8),z],index*3);
+    rightPositions.set([x,valleyHeight(x,z)+.8,z],index*3);
    });
    rightGeometry.attributes.position.needsUpdate=true;rightGeometry.computeBoundingSphere();
   };
@@ -251,7 +237,7 @@ export default function LifeScene(){
   const treeBounds=new THREE.Box3().setFromObject(tree.root);
   const frameTree=()=>{
    const phone=isLifePhone(),depth=-7;
-   const halfView=Math.tan(47*Math.PI/360)*(sceneWidth/viewHeight);
+   const halfView=Math.tan(47*Math.PI/360)*(innerWidth/innerHeight);
    if(phone){
     // Preserve the desktop tree/person height relationship in perspective.
     // Fit just this tree, then crop its left canopy rather than miniaturising
@@ -275,54 +261,40 @@ export default function LifeScene(){
   let frame=0,last=0,time=0,progress=0,target=0,px=0,py=0,tx=0,ty=0;
   let scrollRange=1,liftStart=0,liftEnd=1;
   const measureOpening=()=>{
-   scrollRange=Math.max(1,document.documentElement.scrollHeight-viewportHeight());
+   scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
    // Let the story enter as the camera begins rising, rather than leaving
    // an empty sky interval between the introduction and the next heading.
    const storyTop=story.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(story).paddingTop);
-   liftStart=Math.max(viewportHeight()*.2,storyTop-viewportHeight());
-   liftEnd=liftStart+viewportHeight()*.52;
+   liftStart=Math.max(innerHeight*.2,storyTop-innerHeight);
+   liftEnd=liftStart+innerHeight*.52;
   };
   const readScroll=()=>{
    // The preloaded Life scene starts beneath a fixed launch wrapper; the
    // document range changes when that wrapper is released after arrival.
-   scrollRange=Math.max(1,document.documentElement.scrollHeight-viewportHeight());
+   scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
    target=Math.max(0,Math.min(1,scrollY/scrollRange));
   };
-  const pointer=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/sceneWidth-.5)*.08;ty=(e.clientY/viewportHeight()-.5)*.025;}};
-  let layoutReady=false;
-  const resize=()=>{const previousWidth=sceneWidth,previousHeight=sceneHeight,previousViewHeight=viewHeight;measureScene();if(layoutReady&&mobile&&sceneWidth===previousWidth){sceneHeight=previousHeight;viewHeight=previousViewHeight;readScroll();return;}
-  if(mobile)camera.setViewOffset(sceneWidth,viewHeight,0,0,sceneWidth,sceneHeight);
-  else{camera.clearViewOffset();camera.aspect=sceneWidth/sceneHeight;camera.updateProjectionMatrix();}
-  renderer.setSize(sceneWidth,sceneHeight,false);
-  foreground.layout(sceneWidth,ground,viewHeight);
-  frameTree();
-  frameRightTown();
-  phoneVillage.visible=isLifePhone();
-  measureOpening();
-  readScroll();
-  layoutReady=true;};
+  const pointer=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*.08;ty=(e.clientY/innerHeight-.5)*.025;}};
+  const resize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);foreground.layout(innerWidth,ground);frameTree();frameRightTown();phoneVillage.visible=isLifePhone();measureOpening();readScroll();};
   const tick=now=>{
    frame=0;if(!alive||document.hidden)return;
-   // Keep camera movement in step with native touch scrolling. A lighter
-   // mobile render lets idle wind and clouds update smoothly between swipes.
+   // Keep camera movement in step with native touch scrolling. Only idle
+   // ambient scenery is capped on phones; active scrolling can use 60 fps.
    const moving=Math.abs(target-progress)>.00005;
-   if(mobile&&!moving&&last&&now-last<22){frame=requestAnimationFrame(tick);return;}
+   if(mobile&&!moving&&last&&now-last<32){frame=requestAnimationFrame(tick);return;}
    const dt=last?Math.min(.06,(now-last)/1000):0;last=now;
    if(!reduced.matches&&document.documentElement.dataset.lifeStill!=='true')time+=dt;
-   const ease=reduced.matches?1:1-Math.exp(-dt*(mobile?9:7));progress+=(target-progress)*ease;px+=(tx-px)*ease;py+=(ty-py)*ease;
+   const ease=reduced.matches?1:1-Math.exp(-dt*7);progress+=(target-progress)*ease;px+=(tx-px)*ease;py+=(ty-py)*ease;
    if(Math.abs(target-progress)<.00001)progress=target;
    const travelled=progress*scrollRange;
    const up=smooth(liftStart,liftEnd,travelled)*(1-smooth(.82,1,progress));
    const night=smooth(liftStart/scrollRange,.72,progress);
-   const introExit=Math.max(viewportHeight()*.1,liftStart-viewportHeight()*.06);
-   world.style.setProperty('--life-intro-visibility',String(reduced.matches?1:1-smooth(viewportHeight()*.02,introExit,travelled)));
-   // Keep the opening ridge and subjects higher in the visible phone frame.
-   // The mountain geometry and desktop camera remain unchanged.
-   const pitch=(mobile?.055:.13)+up*1.12;
+   const introExit=Math.max(innerHeight*.1,liftStart-innerHeight*.06);
+   world.style.setProperty('--life-intro-visibility',String(reduced.matches?1:1-smooth(innerHeight*.02,introExit,travelled)));
+   const pitch=.13+up*1.12;
    const cameraZ=isLifePhone()?9:6;
-   const eyeY=(mobile?.8:1.25)+up*(mobile?.25:.45);
-   camera.position.set(px,eyeY,cameraZ);
-   camera.lookAt(px*2+Math.sin(px)*4,eyeY+Math.tan(pitch+py)*100,cameraZ-100);
+   camera.position.set(px,1.25+up*.25,cameraZ);
+   camera.lookAt(px*2+Math.sin(px)*4,1.25+up*.25+Math.tan(pitch+py)*100,cameraZ-100);
    sky.position.copy(camera.position);skyMat.uniforms.night.value=night;skyMat.uniforms.time.value=time;
    // Preserve the desktop sun. Portrait staging moves the figure left, so
    // keep the sun on his gaze side rather than behind his right shoulder.
@@ -336,9 +308,9 @@ export default function LifeScene(){
    starField.rotation.z=reduced.matches?0:up*.012+time*.000025;
    grassMat.uniforms.time.value=time;grassMat.uniforms.night.value=night;
    foreground.update(time,night,camera,skyMat.uniforms.sunPosition.value,renderer.domElement);tree.update(time,night);stars.update(night,renderer.getPixelRatio());lightMat.opacity=.78+night*.22;
-   meteors.update({night,camera,width:sceneWidth,height:sceneHeight,enabled:!reduced.matches&&!document.hidden});
+   meteors.update({night,camera,width:innerWidth,height:innerHeight,enabled:!reduced.matches&&!document.hidden});
    villageMaterial.opacity=.58+night*.10;
-    rightMaterial.opacity=mobile?.56+night*.10:.5+night*.12;
+   rightMaterial.opacity=.5+night*.12;
    fog.color.setRGB(.19-night*.184,.09-night*.080,.055-night*.038);fog.density=.0004;
    buildingMat.color.setRGB(.055-night*.049,.035-night*.027,.026-night*.014);
    renderer.render(scene,camera);
@@ -350,18 +322,9 @@ export default function LifeScene(){
   };
   const sync=()=>{cancelAnimationFrame(frame);last=0;if(!document.hidden)frame=requestAnimationFrame(tick);};
   // Font swaps and responsive text wrapping can change the scroll range.
-  const layoutObserver=new ResizeObserver(()=>{measureOpening();readScroll();});
-  layoutObserver.observe(world);
-  const viewportObserver=new ResizeObserver(resize);
-  viewportObserver.observe(mount);
-  resize();
-  progress=target;sync();
-  window.addEventListener('resize',resize);
-  window.addEventListener('scroll',readScroll,{passive:true});
-  window.addEventListener('pointermove',pointer,{passive:true});
-  document.addEventListener('visibilitychange',sync);
-  reduced.addEventListener('change',sync);
-  return()=>{alive=false;layoutObserver.disconnect();viewportObserver.disconnect();cancelAnimationFrame(frame);world.style.removeProperty('--life-intro-visibility');window.removeEventListener('resize',resize);window.removeEventListener('scroll',readScroll);window.removeEventListener('pointermove',pointer);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);disposables.forEach(item=>item.dispose?.());renderer.dispose();renderer.domElement.remove();};
+  const layoutObserver=new ResizeObserver(()=>{measureOpening();readScroll();});layoutObserver.observe(world);
+  measureOpening();readScroll();progress=target;sync();window.addEventListener('resize',resize);window.addEventListener('scroll',readScroll,{passive:true});window.addEventListener('pointermove',pointer,{passive:true});document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
+  return()=>{alive=false;layoutObserver.disconnect();cancelAnimationFrame(frame);world.style.removeProperty('--life-intro-visibility');window.removeEventListener('resize',resize);window.removeEventListener('scroll',readScroll);window.removeEventListener('pointermove',pointer);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);disposables.forEach(item=>item.dispose?.());renderer.dispose();renderer.domElement.remove();};
  },[]);
  return <div ref={host} className="life-scene" role="img" aria-label="Atharva stands beside a black Scorpio N, watching the sunset over a city valley. Wind moves the grass, leaves and clouds. Scrolling tilts the view into the stars, then returns to the same hilltop at night."/>;
 }
