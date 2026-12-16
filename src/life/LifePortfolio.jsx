@@ -85,10 +85,9 @@ export default function LifePortfolio({pendingLaunch=false}){
  };
 
  const launch=()=>{
-  try{
-   sessionStorage.removeItem('atharva-universe-entered');
-  }catch{/* Optional session preference. */}
-  location.hash='#home';
+   try{sessionStorage.removeItem('atharva-universe-entered');}catch{/* Optional session preference. */}
+   history.pushState(null,'','#home');
+   window.dispatchEvent(new Event('hashchange'));
  };
 
  const tech=()=>{
