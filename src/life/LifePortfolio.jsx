@@ -84,7 +84,12 @@ export default function LifePortfolio({pendingLaunch=false}){
   });
  };
 
- const launch=()=>{try{sessionStorage.removeItem('atharva-universe-entered');}catch{/* Optional session preference. */}history.replaceState(null,'',`${location.pathname}${location.search}#home`);window.dispatchEvent(new Event('hashchange'));};
+ const launch=()=>{ 
+    try{sessionStorage.removeItem('atharva-universe-entered');}catch{/* Optional session preference. */}
+    history.replaceState(null,'',`${location.pathname}${location.search}#home`);
+    if(matchMedia('(max-width:700px)').matches){location.reload(); return;}
+    window.dispatchEvent(new Event('hashchange'));
+ };
 
  const tech=()=>{
   try{
