@@ -2092,3 +2092,5 @@ button { border: 0; }
 @media (hover:hover) and (pointer:fine) {
  .project-card:hover,.certificate-card:hover { border-color:#91b9dc; }
 }
+
+@media (max-width: 700px) { html, body, #root { background: #090d14; overscroll-behavior-y: none;}}
