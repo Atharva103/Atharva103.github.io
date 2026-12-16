@@ -2094,3 +2094,5 @@ button { border: 0; }
 }
 
 @media (max-width: 700px) { html, body, #root { background: #090d14; overscroll-behavior-y: none;}}
+
+@media (max-width: 600px) { #main-content .hero { min-height: 100dvh; } }
