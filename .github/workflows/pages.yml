@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_PUBLIC_BASE: /atharva-portfolio/
+          VITE_PUBLIC_BASE: /
           VITE_FORM_PROVIDER: formsubmit
       - uses: actions/upload-pages-artifact@v3
         with:
