@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createMobileFrameGate, isMobileMotion } from './mobileMotion';
 
 export function InteriorAtmosphere({ active }) {
   const ref=useRef(null);
@@ -6,12 +7,21 @@ export function InteriorAtmosphere({ active }) {
     if(!active)return;
     const canvas=ref.current,ctx=canvas.getContext('2d');if(!ctx)return;
     const motion=matchMedia('(prefers-reduced-motion: reduce)'),touch=matchMedia('(pointer:coarse)');
+    const mobileMotion=isMobileMotion(),allowFrame=createMobileFrameGate(mobileMotion);
+    let scrollFrame=0;
     let frame=0,last=0,time=0,width=0,height=0,camera=scrollY/innerHeight,target=camera;
     const fraction=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
     const dust=Array.from({length:touch.matches?650:1500},(_,i)=>{const z=fraction(i+41)*20;return {x:Math.sin(z*.48)*4+(fraction(i+901)-.5)*16,y:Math.cos(z*.3)*2+(fraction(i+1801)-.5)*10,z,light:fraction(i+2701),warm:i%13===0};});
     let shots=[],chapters=[];
     const collect=()=>{shots=[...document.querySelectorAll('.mission-card,.about-photo,.achievement-card')];chapters=[...document.querySelectorAll('.film-chapter')];};
-    const updateShots=()=>{for(const shot of shots){const r=shot.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const p=(r.top+r.height*.5-innerHeight*.5)/innerHeight,limit=Math.min(9,(shot.querySelector('.project-image,.about-photo-frame')?.clientHeight||300)*.022);shot.style.setProperty('--shot-offset',`${motion.matches?0:Math.max(-limit,Math.min(limit,p*15))}px`);}};
+    const updateShotsImmediate=()=>{for(const shot of shots){const r=shot.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const p=(r.top+r.height*.5-innerHeight*.5)/innerHeight,limit=Math.min(9,(shot.querySelector('.project-image,.about-photo-frame')?.clientHeight||300)*.022);shot.style.setProperty('--shot-offset',`${motion.matches?0:Math.max(-limit,Math.min(limit,p*15))}px`);}};
+    const updateShots=()=>{
+      if(!mobileMotion){updateShotsImmediate();return;}
+      // Finish geometry reads before any style writes on the scrolling thread.
+      const updates=[];
+      for(const shot of shots){const r=shot.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const p=(r.top+r.height*.5-innerHeight*.5)/innerHeight,limit=Math.min(9,(shot.querySelector('.project-image,.about-photo-frame')?.clientHeight||300)*.022);updates.push([shot,motion.matches?0:Math.max(-limit,Math.min(limit,p*15))]);}
+      for(const [shot,offset] of updates)shot.style.setProperty('--shot-offset',`${offset}px`);
+    };
     const pointer={x:0,y:0,tx:0,ty:0};
     const measure=()=>{width=innerWidth;height=innerHeight;const dpr=Math.min(devicePixelRatio||1,1.25);canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
     const paint=now=>{
@@ -37,13 +47,14 @@ export function InteriorAtmosphere({ active }) {
       }
       canvas.dataset.time=time.toFixed(3);canvas.dataset.camera=camera.toFixed(3);
     };
-    const tick=now=>{frame=0;if(document.hidden||motion.matches){canvas.dataset.running='false';return;}if(!last||now-last>(touch.matches?48:32))paint(now);frame=requestAnimationFrame(tick);};
-    const sync=()=>{cancelAnimationFrame(frame);last=0;canvas.dataset.running=String(!document.hidden&&!motion.matches);if(document.hidden)return;paint(performance.now());if(!motion.matches)frame=requestAnimationFrame(tick);};
-    const scroll=()=>{target=scrollY/innerHeight;for(const chapter of chapters){const r=chapter.getBoundingClientRect();if(r.height>innerHeight)target+=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))*3;}updateShots();};
+    const tick=now=>{frame=0;if(document.hidden||motion.matches){canvas.dataset.running='false';return;}if(mobileMotion?allowFrame(now):!last||now-last>(touch.matches?48:32))paint(now);frame=requestAnimationFrame(tick);};
+    const sync=()=>{cancelAnimationFrame(frame);last=0;allowFrame.reset();canvas.dataset.running=String(!document.hidden&&!motion.matches);if(document.hidden)return;paint(performance.now());if(!motion.matches)frame=requestAnimationFrame(tick);};
+    const readScroll=()=>{target=scrollY/innerHeight;for(const chapter of chapters){const r=chapter.getBoundingClientRect();if(r.height>innerHeight)target+=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))*3;}updateShots();};
+    const scroll=()=>{if(!mobileMotion){readScroll();return;}if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;readScroll();});};
     const resize=()=>{measure();scroll();if(motion.matches)paint(performance.now());};
     const move=e=>{if(e.pointerType==='mouse'&&!motion.matches){pointer.tx=(e.clientX/width-.5)*20;pointer.ty=(e.clientY/height-.5)*10;}};
     collect();const observer=new MutationObserver(collect);observer.observe(document.querySelector('.project-results'),{childList:true,subtree:true});measure();sync();window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',resize);window.addEventListener('pointermove',move,{passive:true});document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
-    return()=>{observer.disconnect();for(const shot of shots)shot.style.removeProperty('--shot-offset');cancelAnimationFrame(frame);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',move);document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',sync);ctx.clearRect(0,0,width,height);};
+    return()=>{cancelAnimationFrame(scrollFrame);observer.disconnect();for(const shot of shots)shot.style.removeProperty('--shot-offset');cancelAnimationFrame(frame);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',move);document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',sync);ctx.clearRect(0,0,width,height);};
   },[active]);
   return <canvas ref={ref} className="interior-atmosphere" data-active={active||undefined} aria-hidden="true"/>;
 }

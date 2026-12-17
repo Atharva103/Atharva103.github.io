@@ -1,4 +1,5 @@
 ﻿import { useEffect, useRef } from 'react';
+import { createMobileFrameGate, isMobileMotion } from './mobileMotion';
 
 // One projected star volume survives the launch and every chapter of the portfolio.
 export default function LivingStarfield({ journey }) {
@@ -7,6 +8,7 @@ export default function LivingStarfield({ journey }) {
   const canvas=ref.current,backdrop=canvas.parentElement,ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),touch=matchMedia('(pointer: coarse)');
   let width=0,height=0,frame=0,last=0,time=0,velocity=.023,serial=1,disposed=false,stars=[],lastYaw=0;
+  const mobileMotion=isMobileMotion(),allowFrame=createMobileFrameGate(mobileMotion);
   const pointer={x:0,y:0,tx:0,ty:0,px:-1000,py:-1000};
   const fraction=n=>{const value=Math.sin(n*127.1+311.7)*43758.5453;return value-Math.floor(value);};
   const distant=Array.from({length:420},(_,i)=>({x:fraction(i+901),y:fraction(i+1701),size:.35+fraction(i+2401)*.8,phase:fraction(i+3201)*Math.PI*2,light:.24+fraction(i+4001)*.55}));
@@ -68,8 +70,8 @@ export default function LivingStarfield({ journey }) {
    }
    canvas.dataset.boost=boost.toFixed(3);canvas.dataset.time=time.toFixed(3);canvas.dataset.velocity=velocity.toFixed(4);canvas.dataset.phase=phase;
   };
-  const tick=now=>{frame=0;if(disposed)return;if(document.hidden||reduced.matches){canvas.dataset.running='false';backdrop.removeAttribute('data-moving');last=0;if(reduced.matches)paint(now);return;}if(touch.matches&&last&&now-last<30){frame=requestAnimationFrame(tick);return;}paint(now);frame=requestAnimationFrame(tick);};
-  const sync=()=>{cancelAnimationFrame(frame);frame=0;last=0;const moving=!document.hidden&&!reduced.matches;canvas.dataset.running=String(moving);backdrop.toggleAttribute('data-moving',moving);if(document.hidden){canvas.width=1;canvas.height=1;return;}measure();paint(performance.now());if(moving)frame=requestAnimationFrame(tick);};
+  const tick=now=>{frame=0;if(disposed)return;if(document.hidden||reduced.matches){canvas.dataset.running='false';backdrop.removeAttribute('data-moving');last=0;if(reduced.matches)paint(now);return;}if(mobileMotion?!allowFrame(now):touch.matches&&last&&now-last<30){frame=requestAnimationFrame(tick);return;}paint(now);frame=requestAnimationFrame(tick);};
+  const sync=()=>{cancelAnimationFrame(frame);frame=0;last=0;allowFrame.reset();const moving=!document.hidden&&!reduced.matches;canvas.dataset.running=String(moving);backdrop.toggleAttribute('data-moving',moving);if(document.hidden){canvas.width=1;canvas.height=1;return;}measure();paint(performance.now());if(moving)frame=requestAnimationFrame(tick);};
   const resize=()=>{measure();if(reduced.matches)paint(performance.now());};
   const move=event=>{if(event.pointerType!=='mouse'||touch.matches||reduced.matches)return;pointer.tx=(event.clientX/innerWidth-.5)*18;pointer.ty=(event.clientY/innerHeight-.5)*12;pointer.px=event.clientX;pointer.py=event.clientY;};
   const leave=()=>{pointer.tx=0;pointer.ty=0;pointer.px=-1000;pointer.py=-1000;};

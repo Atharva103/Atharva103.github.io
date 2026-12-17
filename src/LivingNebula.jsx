@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createMobileFrameGate, isMobileMotion } from './mobileMotion';
 
 const vertex='attribute vec2 position;void main(){gl_Position=vec4(position,0.,1.);}';
 const fragment=`
@@ -33,6 +34,7 @@ export default function LivingNebula({ imageRef, journey }) {
   const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),touch=matchMedia('(pointer: coarse)');
   let program,buffer,texture,uniforms,frame=0,last=0,time=0,disposed=false,lost=false,ready=false,width=0,height=0,source='';
+  const mobileMotion=isMobileMotion(),allowFrame=createMobileFrameGate(mobileMotion);
   const pointer={x:0,y:0,tx:0,ty:0};
   const compile=(type,source)=>{const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){gl.deleteShader(shader);return null;}return shader;};
   const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);
@@ -51,8 +53,8 @@ export default function LivingNebula({ imageRef, journey }) {
    gl.uniform1f(uniforms.clock,time);gl.uniform1f(uniforms.energy,journey?.current.energy||0);gl.uniform2f(uniforms.pointer,pointer.x,pointer.y);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
    canvas.dataset.time=time.toFixed(3);
   };
-  const tick=now=>{frame=0;if(disposed||lost)return;if(document.hidden||reduced.matches){canvas.dataset.running='false';last=0;return;}if(last&&now-last<(touch.matches?42:32)){frame=requestAnimationFrame(tick);return;}paint(now);frame=requestAnimationFrame(tick);};
-  const sync=()=>{cancelAnimationFrame(frame);frame=0;last=0;const moving=ready&&!lost&&!document.hidden&&!reduced.matches;canvas.dataset.running=String(moving);if(document.hidden||!ready||lost)return;paint(performance.now());if(moving)frame=requestAnimationFrame(tick);};
+  const tick=now=>{frame=0;if(disposed||lost)return;if(document.hidden||reduced.matches){canvas.dataset.running='false';last=0;return;}if(mobileMotion?!allowFrame(now):last&&now-last<(touch.matches?42:32)){frame=requestAnimationFrame(tick);return;}paint(now);frame=requestAnimationFrame(tick);};
+  const sync=()=>{cancelAnimationFrame(frame);frame=0;last=0;allowFrame.reset();const moving=ready&&!lost&&!document.hidden&&!reduced.matches;canvas.dataset.running=String(moving);if(document.hidden||!ready||lost)return;paint(performance.now());if(moving)frame=requestAnimationFrame(tick);};
   const upload=async()=>{
    if(!image.complete||!image.naturalWidth||source===image.currentSrc||disposed||lost)return;
    const current=image.currentSrc;
