@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Form delivery</title></head>
+<body>
+<script>
+(() => {
+ const allowedOrigin = 'https://atharva103.github.io';
+ if (window.parent === window) return;
+ let busy = false;
+ window.addEventListener('message', async event => {
+  if (event.origin !== allowedOrigin || event.source !== window.parent) return;
+  const data = event.data;
+  if (busy || data?.type !== 'atharva:form-send' || typeof data.id !== 'string' || !['contact', 'thought'].includes(data.kind)) return;
+  const fields = data.fields;
+  const text = (value, limit) => typeof value === 'string' ? value.trim().slice(0, limit) : '';
+  if (!fields || !text(fields.message, 3000)) return;
+  busy = true;
+  const body = new URLSearchParams({
+   'form-name': data.kind === 'thought' ? 'life-thought' : 'portfolio-contact',
+   'bot-field': '', message: text(fields.message, 3000),
+   subject: text(fields._subject, 200), source_page: text(fields._url, 2000),
+   ...(data.kind === 'contact' ? { name: text(fields.name, 120), email: text(fields.email, 254) } : {})
+  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+   const response = await fetch('/', {
+    method: 'POST', headers: { Accept: 'application/json' },
+    credentials: 'same-origin', referrerPolicy: 'no-referrer', body, signal: controller.signal
+   });
+   if (!response.ok) throw new Error(`Netlify did not accept the message (HTTP ${response.status}).`);
+   window.parent.postMessage({ type: 'atharva:form-result', id: data.id, ok: true }, allowedOrigin);
+  } catch (error) {
+   window.parent.postMessage({ type: 'atharva:form-result', id: data.id, ok: false, error: controller.signal.aborted ? 'Netlify did not reply in time. Delivery is unconfirmed; retrying may send a duplicate.' : 'Could not reach Netlify. Please try again.' }, allowedOrigin);
+  } finally { clearTimeout(timer); busy = false; }
+ });
+ window.parent.postMessage({ type: 'atharva:form-ready' }, allowedOrigin);
+})();
+</script>
+</body></html>
