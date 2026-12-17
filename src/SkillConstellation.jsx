@@ -186,7 +186,7 @@ export default function SkillConstellation({skills,projects,onPreview,onHighligh
   const [selected,setSelected]=useState('AI/ML'),[preview,setPreview]=useState(null);
   const [mobile,setMobile]=useState(()=>matchMedia('(max-width: 650px)').matches);
   const [compact,setCompact]=useState(()=>matchMedia('(max-width: 380px)').matches);
-  const [paused,setPaused]=useState(false);
+  const paused=false;
   useEffect(()=>{const media=matchMedia('(max-width: 650px)'),small=matchMedia('(max-width: 380px)');const update=()=>{setMobile(media.matches);setCompact(small.matches);};media.addEventListener('change',update);small.addEventListener('change',update);return()=>{media.removeEventListener('change',update);small.removeEventListener('change',update);};},[]);
   const isOverview=category==='Technical'&&group==='All';
   const extraName=isOverview&&!(mobile?mobileOverview:overview).includes(selected)?selected:null;
@@ -235,7 +235,7 @@ export default function SkillConstellation({skills,projects,onPreview,onHighligh
     </div>
     <div className="constellation-body">
       <div className="constellation-space">
-        <div className="constellation-invitation"><p>{mobile?'Tap a skill to explore.':'Select a skill to see its connections.'}</p><button className="constellation-motion" type="button" aria-pressed={paused} aria-label={paused?'Resume constellation motion':'Pause constellation motion'} onClick={()=>setPaused(value=>!value)}>{paused?'Resume':'Pause'}</button></div>
+        <div className="constellation-invitation"><p>{mobile?'Tap a skill to explore.':'Select a skill to see its connections.'}</p></div>
         {shown.length>0?<NetworkMap nodes={shown} links={shownLinks} active={active.name} selected={selected} isOverview={isOverview} mobile={mobile} compact={compact} paused={paused} onPreview={previewSkill} onSelect={selectSkill}/>:<div className="constellation-empty">Choose another discipline to explore its connections.</div>}
       </div>
       <aside className="skill-insight" id="skill-insight" aria-label="Skill details">
