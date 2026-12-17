@@ -10,11 +10,11 @@ export default function LivingStarfield({ journey }) {
   const pointer={x:0,y:0,tx:0,ty:0,px:-1000,py:-1000};
   const fraction=n=>{const value=Math.sin(n*127.1+311.7)*43758.5453;return value-Math.floor(value);};
   const distant=Array.from({length:420},(_,i)=>({x:fraction(i+901),y:fraction(i+1701),size:.35+fraction(i+2401)*.8,phase:fraction(i+3201)*Math.PI*2,light:.24+fraction(i+4001)*.55}));
-  const spawn=(far=false)=>{const seed=serial++;return {x:(fraction(seed)-.5)*2.8,y:(fraction(seed+91)-.5)*2.8,z:far?2:.18+fraction(seed+189)*1.82,warm:fraction(seed+269)>.84,phase:fraction(seed+359)*Math.PI*2};};
+  const spawn=(far=false)=>{const seed=serial++;return {x:(fraction(seed)-.5)*2.8,y:(fraction(seed+91)-.5)*4.2,z:far?2:.18+fraction(seed+189)*1.82,warm:fraction(seed+269)>.84,phase:fraction(seed+359)*Math.PI*2};};
   const measure=()=>{
    width=innerWidth;height=innerHeight;const ratio=Math.min(devicePixelRatio||1,touch.matches?1.5:2);
    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineCap='round';
-   const count=width<650?90:200;if(stars.length!==count)stars=Array.from({length:count},()=>spawn());
+   const count=width<650?150:260;if(stars.length!==count)stars=Array.from({length:count},()=>spawn());
   };
   const paint=now=>{
    const dt=last?Math.min(now-last,60)/1000:0;last=now;
@@ -37,7 +37,7 @@ export default function LivingStarfield({ journey }) {
    // Fade it away with arrival so the reading chapters retain their quieter sky.
    const launchLight=phase==='idle'?0:phase==='reveal'?1-trip.arrival:1;
    if(launchLight>0){
-    const count=width<650?190:distant.length;
+    const count=width<650?distant.length:distant.length;
     for(let i=0;i<count;i++){
      const star=distant[i],drift=reduced.matches?0:time*(.45+star.size*.25);
      const x=(star.x*width+drift+pointer.x*.12)%width,y=(star.y*height-drift*.2+height)%height;
