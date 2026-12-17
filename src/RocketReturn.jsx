@@ -14,6 +14,7 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
   const [phase, setPhase] = useState('idle');
   const [flightDuration, setFlightDuration] = useState(2050);
   const startY = useRef(0);
+  const rocket = useRef(null);
   const launchSound = useRef(null);
   useEffect(() => () => launchSound.current?.(), []);
   useEffect(() => { if (phase === 'idle') launchSound.current?.(); }, [phase]);
@@ -35,18 +36,25 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
     if (motion.matches) { home(); stop(); }
     else if (phase === 'igniting') timer = setTimeout(() => setPhase('flying'), 280);
     else if (matchMedia('(max-width: 900px) and (pointer: coarse)').matches) {
-      // Native scrolling keeps moving while the page's scroll effects render.
-      // Observe completion without repeatedly restarting the browser's scroll.
-      let lastY = window.scrollY, settledAt = performance.now();
-      const observe = now => {
-        const y = window.scrollY;
-        if (y <= 1) { home(); stop(); return; }
-        if (Math.abs(y - lastY) >= .5) { lastY = y; settledAt = now; }
-        else if (now - settledAt > 1200) { stop(); return; }
-        frame = requestAnimationFrame(observe);
+      // Use one clock for the craft and the page, including slow phone frames.
+      // Bound frame advances so a busy section cannot skip part of the ascent.
+      const craftAnimations = rocket.current?.querySelector('.rocket-art')?.getAnimations() ?? [];
+      craftAnimations.forEach(animation => animation.pause());
+      let elapsed = 0, previous;
+      const flight = now => {
+        previous ??= now;
+        elapsed = Math.min(flightDuration, elapsed + Math.min(34, now - previous));
+        previous = now;
+        const t = elapsed / flightDuration;
+        const eased = t * t * (3 - 2 * t);
+        window.scrollTo({ top: startY.current * (1 - eased), behavior: 'instant' });
+        craftAnimations.forEach(animation => {
+          animation.currentTime = elapsed + Number(animation.effect?.getTiming().delay ?? 0);
+        });
+        if (t < 1) frame = requestAnimationFrame(flight);
+        else { home(); stop(); }
       };
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      frame = requestAnimationFrame(observe);
+      frame = requestAnimationFrame(flight);
     }
     else {
       const duration = flightDuration;
@@ -79,10 +87,12 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
     launchSound.current = playRocketLaunchSound(reduced ? .7 : 1.83 + Math.min(.55, scrollY * .000035));
     if (reduced) { home(); return; }
     startY.current = scrollY;
-    setFlightDuration(2050 + Math.min(650, startY.current * .035));
+    setFlightDuration(matchMedia('(max-width: 900px) and (pointer: coarse)').matches
+      ? 2800 + Math.min(1200, startY.current * .06)
+      : 2050 + Math.min(650, startY.current * .035));
     setPhase('igniting');
   };
-  return <a className="back-top rocket-return" href="#home" onClick={launch}
+  return <a ref={rocket} className="back-top rocket-return" href="#home" onClick={launch}
     data-phase={phase} data-ready={atEnd || undefined}
     style={{ '--rocket-flight-duration': `${flightDuration}ms` }}
     aria-label={phase !== 'idle' ? 'Launching to top' : atEnd ? 'Launch to top' : 'Back to top'}
