@@ -260,7 +260,7 @@ export default function LifeScene(){
   const meteors=createLifeMeteors({keep,mobile,clock:ambientClock});scene.add(meteors.mesh);
   const sunProjection=new THREE.Vector3();
   const world=mount.closest('.life-world'),story=world.querySelector('#life-about');
-  let frame=0,last=0,time=0,progress=0,target=0,px=0,py=0,tx=0,ty=0;
+  let frame=0,last=0,time=0,progress=0,target=0,px=0,py=0,tx=0,ty=0,scrollDirty=false;
   let scrollRange=1,liftStart=0,liftEnd=1;
   const measureOpening=()=>{
    scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
@@ -273,13 +273,15 @@ export default function LifeScene(){
   const readScroll=()=>{
    // The preloaded Life scene starts beneath a fixed launch wrapper; the
    // document range changes when that wrapper is released after arrival.
-   if(!mobileMotion)scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+   scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
    target=Math.max(0,Math.min(1,scrollY/scrollRange));
   };
+  const scrollUpdate=()=>{if(mobileMotion)scrollDirty=true;else readScroll();};
   const pointer=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*.08;ty=(e.clientY/innerHeight-.5)*.025;}};
   const resize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);foreground.layout(innerWidth,ground);frameTree();frameRightTown();phoneVillage.visible=isLifePhone();measureOpening();readScroll();};
   const tick=now=>{
    frame=0;if(!alive||document.hidden)return;
+   if(mobileMotion&&scrollDirty){scrollDirty=false;readScroll();}
    // Keep camera movement in step with native touch scrolling. Only idle
    // ambient scenery is capped on phones; active scrolling can use 60 fps.
    const moving=Math.abs(target-progress)>.00005;
@@ -325,8 +327,8 @@ export default function LifeScene(){
   const sync=()=>{cancelAnimationFrame(frame);last=0;allowFrame.reset();if(!document.hidden)frame=requestAnimationFrame(tick);};
   // Font swaps and responsive text wrapping can change the scroll range.
   const layoutObserver=new ResizeObserver(()=>{measureOpening();readScroll();});layoutObserver.observe(world);
-  measureOpening();readScroll();progress=target;sync();window.addEventListener('resize',resize);window.addEventListener('scroll',readScroll,{passive:true});window.addEventListener('pointermove',pointer,{passive:true});document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
-  return()=>{alive=false;layoutObserver.disconnect();cancelAnimationFrame(frame);world.style.removeProperty('--life-intro-visibility');window.removeEventListener('resize',resize);window.removeEventListener('scroll',readScroll);window.removeEventListener('pointermove',pointer);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);disposables.forEach(item=>item.dispose?.());renderer.dispose();renderer.domElement.remove();};
+  measureOpening();readScroll();progress=target;sync();window.addEventListener('resize',resize);window.addEventListener('scroll',scrollUpdate,{passive:true});window.addEventListener('pointermove',pointer,{passive:true});document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
+  return()=>{alive=false;layoutObserver.disconnect();cancelAnimationFrame(frame);world.style.removeProperty('--life-intro-visibility');window.removeEventListener('resize',resize);window.removeEventListener('scroll',scrollUpdate);window.removeEventListener('pointermove',pointer);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);disposables.forEach(item=>item.dispose?.());renderer.dispose();renderer.domElement.remove();};
  },[]);
  return <div ref={host} className="life-scene" role="img" aria-label="Atharva stands beside a black Scorpio N, watching the sunset over a city valley. Wind moves the grass, leaves and clouds. Scrolling tilts the view into the stars, then returns to the same hilltop at night."/>;
 }
