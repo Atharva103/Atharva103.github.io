@@ -142,6 +142,7 @@ const certifications = [
   { name: 'TechSaksham - IR4.0 Foundation', image: '/images/tech.jpg' },
   { name: 'EduSkills - Intelligent Automation', image: '/images/ml.jpg' },
   { name: 'Endava Internship', image: '/images/int_end.jpg' },
+  { name: 'AWS Certified Cloud Practitioner', image: '/images/Cloud_Practioner.png' }
   { name: 'Red Hat System Administration II', image: '/images/red.jpg' },
   { name: 'Introduction to Cyber Security - Cisco', image: '/images/cyber.jpg' },
   { name: 'AWS - Machine Learning', image: '/images/aws.jpg' },
@@ -166,7 +167,7 @@ const certifications = [
 const preferredSecondRow = [
   'AWS Certified AI Practitioner',
   'Databricks Certified Generative AI Engineer Associate',
-  'Deploy Gemini with Workspace Data Sources and Model Armor',
+  'AWS Certified Cloud Practitioner',
   'Add Agents to Gemini'
 ];
 const preferredSecondRowItems = preferredSecondRow.map((name) => certifications.find((cert) => cert.name === name));
