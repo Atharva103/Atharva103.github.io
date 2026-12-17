@@ -168,7 +168,7 @@ export function LaunchSequence({ onComplete, onReveal, sharedJourney, returnFocu
       const timer = window.setTimeout(() => setPhase(phase === 'uplinking' ? 'connected' : 'ready'), phase === 'uplinking' ? 850 : 650);
       return () => clearTimeout(timer);
     }
-    if (phase === 'ready') dialog.current.querySelector('.launch-skip')?.focus({ preventScroll: true });
+    if (phase === 'ready') dialog.current.focus({ preventScroll: true });
     if (phase === 'life-zoom') {
       dialog.current.querySelector('.launch-skip')?.focus({preventScroll:true});
       const start=performance.now();let frame=0,revealStart=0;
