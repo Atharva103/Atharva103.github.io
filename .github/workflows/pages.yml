@@ -22,7 +22,7 @@ jobs:
       - run: npm run build
         env:
           VITE_PUBLIC_BASE: /
-          VITE_FORM_PROVIDER: formsubmit
+          VITE_FORM_PROVIDER: netlify-relay
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
