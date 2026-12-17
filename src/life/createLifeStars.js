@@ -34,7 +34,7 @@ export function createLifeStars({keep,mobile,clock}){
     vec3 world=(modelMatrix*vec4(position,1.)).xyz;
     float altitude=normalize(world-cameraPosition).y;
     float boundary=mix(.38,-.10,night)-tier*.065*(1.-night);
-    float dusk=smoothstep(boundary,boundary+.42,altitude);
+    float dusk=smoothstep(boundary-.12,boundary+.24,altitude);
     float phase=seed*170.;
     float flicker=sin(time*(.32+seed*.38)+phase)*sin(time*.19+phase*.37);
     float amplitude=tier<.5?.12:tier<1.5?.23:.32;
