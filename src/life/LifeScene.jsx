@@ -8,6 +8,7 @@ import { mountainProfile } from './mountainProfile';
 import { createLifeStars } from './createLifeStars';
 import { createLifeMeteors } from './createLifeMeteors';
 import { isLifePhone } from './phoneViewport';
+import { createMobileFrameGate, isMobileMotion } from '../mobileMotion';
 
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
@@ -47,6 +48,7 @@ export default function LifeScene(){
  useEffect(()=>{
   const mount=host.current,reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=isLifePhone();
   // A broader level shelf separates the phone foreground from the drop.
+  const mobileMotion=isMobileMotion(),allowFrame=createMobileFrameGate(mobileMotion);
   const ground=z=>hillHeight(z,mobile?6:3);
   let renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch{mount.dataset.fallback='true';return;}
@@ -271,7 +273,7 @@ export default function LifeScene(){
   const readScroll=()=>{
    // The preloaded Life scene starts beneath a fixed launch wrapper; the
    // document range changes when that wrapper is released after arrival.
-   scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+   if(!mobileMotion)scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
    target=Math.max(0,Math.min(1,scrollY/scrollRange));
   };
   const pointer=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*.08;ty=(e.clientY/innerHeight-.5)*.025;}};
@@ -281,7 +283,7 @@ export default function LifeScene(){
    // Keep camera movement in step with native touch scrolling. Only idle
    // ambient scenery is capped on phones; active scrolling can use 60 fps.
    const moving=Math.abs(target-progress)>.00005;
-   if(mobile&&!moving&&last&&now-last<32){frame=requestAnimationFrame(tick);return;}
+   if(mobileMotion?!allowFrame(now,moving?60:30):mobile&&!moving&&last&&now-last<32){frame=requestAnimationFrame(tick);return;}
    const dt=last?Math.min(.06,(now-last)/1000):0;last=now;
    if(!reduced.matches&&document.documentElement.dataset.lifeStill!=='true')time+=dt;
    const ease=reduced.matches?1:1-Math.exp(-dt*7);progress+=(target-progress)*ease;px+=(tx-px)*ease;py+=(ty-py)*ease;
@@ -320,7 +322,7 @@ export default function LifeScene(){
    mount.dataset.meteor=meteors.mesh.visible?'visible':'quiet';
    frame=requestAnimationFrame(tick);
   };
-  const sync=()=>{cancelAnimationFrame(frame);last=0;if(!document.hidden)frame=requestAnimationFrame(tick);};
+  const sync=()=>{cancelAnimationFrame(frame);last=0;allowFrame.reset();if(!document.hidden)frame=requestAnimationFrame(tick);};
   // Font swaps and responsive text wrapping can change the scroll range.
   const layoutObserver=new ResizeObserver(()=>{measureOpening();readScroll();});layoutObserver.observe(world);
   measureOpening();readScroll();progress=target;sync();window.addEventListener('resize',resize);window.addEventListener('scroll',readScroll,{passive:true});window.addEventListener('pointermove',pointer,{passive:true});document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
