@@ -92,7 +92,7 @@
 @media(min-width:701px){.life-header{padding-inline:3vw;font-size:16px;}.life-header-note{font-size:12px;}.life-hero{padding-inline:3vw;}.life-chapter{grid-template-columns:23% 1fr;gap:5%;padding-inline:3vw;}.life-moments,.life-contact{padding-inline:3vw;}}
 
 .life-header{background:linear-gradient(180deg,#07121e55,#07121e00);padding-bottom:24px;text-shadow:0 1px 10px #04101c;}
-.life-intro{position:relative;top:clamp(18px,3svh,30px);transform:translateY(40px);text-shadow:0 2px 16px #05091170;opacity:var(--life-intro-visibility,1);}
+.life-intro{position:relative;top:clamp(18px,3svh,30px);transform:translateY(20px);text-shadow:0 2px 16px #05091170;opacity:var(--life-intro-visibility,1);}
 .life-header .life-tech{font-size:12px;opacity:.65;}
 .life-tech .life-tech-label{margin-left:0;}
 .life-tech :is(.life-tech-label,.life-tech-compact){text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:.5px;}
