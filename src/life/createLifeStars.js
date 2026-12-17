@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // Mostly distant pinpoints, a small middle layer, and rare brighter anchors.
 // One draw call; all motion shares the scene's pausable clock.
 export function createLifeStars({keep,mobile,clock}){
- const count=mobile?14000:18000;
+ const count=mobile?10000:18000;
  const positions=new Float32Array(count*3),colours=new Float32Array(count*3);
  const tiers=new Float32Array(count),seeds=new Float32Array(count);
  const random=n=>{const a=Math.sin(n*91.173+37.619)*43758.5453;return a-Math.floor(a);};
