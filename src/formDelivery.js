@@ -10,7 +10,7 @@ export async function deliverForm(fields, { signal, kind = 'contact', provider =
   'form-name': kind === 'thought' ? 'life-thought' : 'portfolio-contact',
   'bot-field': '', message: fields.message, subject: fields._subject,
   source_page: fields._url,
-  ...(kind === 'contact' ? { name: fields.name, email: fields.email } : { approximate_origin: fields.approximate_origin })
+  ...(kind === 'contact' ? { name: fields.name, email: fields.email } : {})
  }) : new URLSearchParams(fields);
  const response = await fetch(netlify ? '/' : 'https://formsubmit.co/ajax/atharva10103@gmail.com', {
   method: 'POST', headers: { Accept: 'application/json' },
