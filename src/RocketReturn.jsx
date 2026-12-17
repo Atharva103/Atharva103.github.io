@@ -34,6 +34,20 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
     motion.addEventListener('change', preference);
     if (motion.matches) { home(); stop(); }
     else if (phase === 'igniting') timer = setTimeout(() => setPhase('flying'), 280);
+    else if (matchMedia('(max-width: 900px) and (pointer: coarse)').matches) {
+      // Native scrolling keeps moving while the page's scroll effects render.
+      // Observe completion without repeatedly restarting the browser's scroll.
+      let lastY = window.scrollY, settledAt = performance.now();
+      const observe = now => {
+        const y = window.scrollY;
+        if (y <= 1) { home(); stop(); return; }
+        if (Math.abs(y - lastY) >= .5) { lastY = y; settledAt = now; }
+        else if (now - settledAt > 1200) { stop(); return; }
+        frame = requestAnimationFrame(observe);
+      };
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      frame = requestAnimationFrame(observe);
+    }
     else {
       const duration = flightDuration;
       let started;
