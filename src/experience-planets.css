@@ -63,3 +63,20 @@
  #experience .timeline-marker,#experience .company-planet-surface::before,#experience .timeline-marker::after { animation:none; transition:none; }
  #experience .timeline-marker[data-current] { box-shadow:none; }
 }
+
+/* Let touch browsers keep the timeline craft in step with native scrolling. */
+@supports (animation-timeline: --career-mobile-flight) and (animation-range: cover 1px cover 2px) {
+ @media (max-width:900px) and (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  #experience .timeline { view-timeline-name:--career-mobile-flight; view-timeline-axis:block; view-timeline-inset:0; }
+  #experience .timeline-flight {
+   will-change:transform;
+   animation:career-mobile-flight linear both;
+   animation-timeline:--career-mobile-flight;
+   animation-range:cover calc(42dvh + var(--timeline-start,0px)) cover calc(42dvh + var(--timeline-start,0px) + var(--timeline-length,0px));
+  }
+ }
+}
+@keyframes career-mobile-flight {
+ from { transform:translate3d(0,var(--timeline-start,0px),0); }
+ to { transform:translate3d(0,calc(var(--timeline-start,0px) + var(--timeline-length,0px)),0); }
+}
