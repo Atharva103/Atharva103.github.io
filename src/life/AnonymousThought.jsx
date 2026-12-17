@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import approximateRegion from './approximateRegion';
 import { deliverForm, deliveryError, DELIVERY_NAME, DELIVERY_PRIVACY_URL } from '../formDelivery';
 import './anonymous-thought.css';
 
@@ -43,10 +42,9 @@ export default function AnonymousThought({ onClose }) {
   setStatus('sending');
   setErrorDetail('');
   try {
-   const region = await approximateRegion(controller.signal);
    if (controller.signal.aborted) throw new DOMException('Request cancelled', 'AbortError');
    await deliverForm({
-     message: message.trim(), approximate_origin: region, _subject: 'Anonymous thought — Life portfolio',
+     message: message.trim(), _subject: 'Anonymous thought — Life portfolio',
      _template: 'table', _captcha: 'false', _honey: '',
      _url: `${location.origin}${location.pathname}#life`
    }, { signal: controller.signal, kind: 'thought' });
