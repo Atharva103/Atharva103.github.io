@@ -112,7 +112,7 @@
  .life-tech span[aria-hidden]{margin-left:3px;}
  .life-world section{scroll-margin-top:90px;}
  .life-hero{padding:14svh 5vw 8svh;min-height:100svh;margin-bottom:0;}
- .life-intro{top:calc(clamp(16px,4svh,36px) + 106px);max-width:100%;}
+ .life-intro{top:calc(clamp(16px,4svh,36px) + 116px);max-width:100%;}
  .life-intro>.life-greeting,.life-intro>h1{position:relative;top:-3px;}
  .life-greeting{font-size:clamp(26px,7vw,30px);line-height:1.2;margin-bottom:12px;}
  .life-world h1{font-size:clamp(62px,19vw,82px);line-height:1;margin-bottom:22px;}
