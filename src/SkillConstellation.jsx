@@ -46,6 +46,8 @@ function NetworkMap({ nodes, links, active, selected, isOverview, mobile, compac
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const coarse = matchMedia('(pointer: coarse)');
     const mobileMotion=isMobileMotion(),allowFrame=createMobileFrameGate(mobileMotion);
+    const desktopMotion=matchMedia('(min-width:901px) and (pointer:fine)').matches;
+    const allowDesktopFrame=createMobileFrameGate(desktopMotion);
     const mouse = { x:0,y:0,tx:0,ty:0,px:-1000,py:-1000 };
     let frame=0, last=0, time=0, visible=false, disposed=false, width=0, h=0, dirty=true, arrival=null;
     const edges = links.map(([a,b]) => [nodes.findIndex(n=>n.name===a),nodes.findIndex(n=>n.name===b)]).filter(([a,b])=>a>=0&&b>=0);
@@ -85,7 +87,7 @@ function NetworkMap({ nodes, links, active, selected, isOverview, mobile, compac
         const half=(node.name==='AI/ML'?58:mobile?48:60)*perspective;
         px=clamp(px,half+6,width-half-6); py=clamp(py,48,h-80);
         if(element){
-          if(mobileMotion){
+          if(mobileMotion||desktopMotion){
             element.style.left='0px';element.style.top='0px';
             element.style.transform=`translate3d(${px}px,${py}px,0) translate(-50%,-14px) scale(${perspective})`;
           }else{
@@ -127,13 +129,14 @@ function NetworkMap({ nodes, links, active, selected, isOverview, mobile, compac
     const tick=now=>{
       frame=0;
       if(disposed||!visible||document.hidden||reduced.matches||pausedRef.current)return;
+      if(desktopMotion&&!allowDesktopFrame(now,60)){frame=requestAnimationFrame(tick);return;}
       if(mobileMotion?!allowFrame(now,60):coarse.matches&&last&&now-last<30){frame=requestAnimationFrame(tick);return;}
       paint(now);frame=requestAnimationFrame(tick);
     };
     const sync=()=>{
       if(disposed)return;
       if(reduced.matches)arrival?.cancel();
-      cancelAnimationFrame(frame);frame=0;last=0;allowFrame.reset();
+      cancelAnimationFrame(frame);frame=0;last=0;allowFrame.reset();allowDesktopFrame.reset();
       region.dataset.animate=String(visible&&!document.hidden&&!reduced.matches&&!pausedRef.current);
       if(!visible||document.hidden)return;
       dirty=true;paint(performance.now());
@@ -146,7 +149,7 @@ function NetworkMap({ nodes, links, active, selected, isOverview, mobile, compac
       mouse.tx=(mouse.px/width-.5)*2;mouse.ty=(mouse.py/h-.5)*2;
     };
     const leave=()=>{mouse.tx=0;mouse.ty=0;mouse.px=-1000;mouse.py=-1000;};
-    const redraw=()=>{if(visible)paint(performance.now());};
+    const redraw=()=>{if(visible&&(!desktopMotion||reduced.matches||pausedRef.current))paint(performance.now());};
     const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();});
     const resize=new ResizeObserver(()=>{dirty=true;if(visible&&(reduced.matches||pausedRef.current))paint(performance.now());});
     observer.observe(region);resize.observe(region);
