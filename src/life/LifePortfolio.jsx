@@ -3,6 +3,7 @@ import LifeScene from './LifeScene';
 import AnonymousThought from './AnonymousThought';
 import useLifeMusic from './useLifeMusic';
 import './life.css';
+import { navigatePortfolio } from '../portfolioRoutes';
 
 export default function LifePortfolio({pendingLaunch=false}){
  useLifeMusic(pendingLaunch);
@@ -31,8 +32,8 @@ export default function LifePortfolio({pendingLaunch=false}){
   return()=>window.removeEventListener('scroll',sync);
  },[]);
  const jump=id=>{document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
- const launch=()=>{try{sessionStorage.removeItem('atharva-universe-entered');}catch{/* Optional session preference. */}window.scrollTo({top:0,behavior:'instant'});location.hash='#home';};
- const tech=()=>{try{sessionStorage.setItem('atharva-universe-entered','1');}catch{/* The launch can still be skipped manually. */}window.scrollTo({top:0,behavior:'instant'});location.hash='#home';};
+ const launch=()=>{try{sessionStorage.removeItem('atharva-universe-entered');}catch{/* Optional session preference. */}window.scrollTo({top:0,behavior:'instant'});navigatePortfolio('launch');};
+ const tech=()=>{try{sessionStorage.setItem('atharva-universe-entered','1');}catch{/* The launch can still be skipped manually. */}window.scrollTo({top:0,behavior:'instant'});navigatePortfolio('tech');};
  return <div className="life-world" data-arriving={pendingLaunch||undefined} data-resting={resting||undefined} data-ending={atEnd||undefined}>
   <LifeScene />
   <div className="life-grain" aria-hidden="true"/>
