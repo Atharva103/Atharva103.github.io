@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './space-journey.css';
 import EarthHorizon from './EarthHorizon';
 import SolarPassage from './SolarPassage';
@@ -85,6 +85,7 @@ export function LaunchSequence({ onComplete, onReveal, sharedJourney, returnFocu
   const soundPreference = useRef(soundEnabled);
   soundPreference.current = soundEnabled;
   const dialog = useRef(null);
+  const mobileTerminalHeight = useRef(null);
   const callback = useRef(onComplete);
   callback.current = onComplete;
   const revealCallback = useRef(onReveal);
@@ -109,11 +110,28 @@ export function LaunchSequence({ onComplete, onReveal, sharedJourney, returnFocu
     } catch { /* Entry remains usable if audio is unavailable. */ }
   };
   const beginInference = () => {
+    if (matchMedia('(max-width:600px)').matches && dialog.current) {
+      const stage=dialog.current.querySelector('.launch-stage');
+      const header=dialog.current.querySelector('.launch-topline');
+      const terminal=dialog.current.querySelector('.launch-console');
+      if(stage&&header&&terminal){
+        dialog.current.style.setProperty('--mobile-launch-stage-offset',`${stage.getBoundingClientRect().top-header.getBoundingClientRect().bottom}px`);
+        mobileTerminalHeight.current=terminal.getBoundingClientRect().height;
+      }
+    }
     document.getElementById('main-content')?.style.setProperty('--journey-arrival', '0');
     if (soundEnabled) prepareAudio();
     Object.assign(journey.current, { approach: 0, passage: 0, arrival: 0, cruise: 0, cruiseSeconds: 0, departureTurn: 0 });
     setPhase('running');
   };
+  useLayoutEffect(()=>{
+    if(phase!=='running'||mobileTerminalHeight.current===null)return;
+    const terminal=dialog.current?.querySelector('.launch-console');
+    if(!terminal||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const from=mobileTerminalHeight.current,to=terminal.getBoundingClientRect().height;
+    const animation=terminal.animate?.([{height:`${from}px`},{height:`${to}px`}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
+    return()=>animation?.cancel();
+  },[phase]);
   const beginLife = () => {
     if(phase!=='ready')return;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.location.hash='#life';return;}

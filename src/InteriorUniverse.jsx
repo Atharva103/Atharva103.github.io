@@ -63,7 +63,7 @@ export function InteriorAtmosphere({ active }) {
       }
       canvas.dataset.time=time.toFixed(3);canvas.dataset.camera=camera.toFixed(3);
     };
-    const tick=now=>{frame=0;if(document.hidden||motion.matches){canvas.dataset.running='false';return;}if(mobileMotion?allowFrame(now):!last||now-last>(touch.matches?48:32))paint(now);frame=requestAnimationFrame(tick);};
+    const tick=now=>{frame=0;if(document.hidden||motion.matches){canvas.dataset.running='false';return;}if(mobileMotion?allowFrame(now,document.documentElement.dataset.mobileRocketFlight==='true'?20:30):!last||now-last>(touch.matches?48:32))paint(now);frame=requestAnimationFrame(tick);};
     const sync=()=>{cancelAnimationFrame(frame);last=0;allowFrame.reset();canvas.dataset.running=String(!document.hidden&&!motion.matches);if(document.hidden)return;paint(performance.now());if(!motion.matches)frame=requestAnimationFrame(tick);};
     const readScroll=()=>{target=scrollY/innerHeight;for(const chapter of chapters){const r=chapter.getBoundingClientRect();if(r.height>innerHeight)target+=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))*3;}updateShots();};
     const scroll=()=>{if(!mobileMotion){readScroll();return;}if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;readScroll();});};

@@ -67,6 +67,7 @@
   padding-bottom:calc(clamp(12px,2svh,20px) + env(safe-area-inset-bottom,0px));
   gap:clamp(12px,2.5svh,22px);
  }
+ .launch-sequence[data-phase='running'] .launch-stage { align-self:start; margin-top:var(--mobile-launch-stage-offset,0px); }
  .launch-sequence:is([data-phase='running'],[data-phase='warp'],[data-phase='transit'],[data-phase='cruise'],[data-phase='reveal'],[data-phase='life-zoom']) .launch-entry-actions {
   opacity:0; visibility:hidden; pointer-events:none;
   transition:opacity .18s ease,visibility 0s .18s;

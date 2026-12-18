@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import playRocketLaunchSound from './rocketLaunchSound';
 import './rocket-return.css';
+import { createMobileFrameGate } from './mobileMotion';
 
 const home = () => {
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -21,7 +22,7 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
   useEffect(() => {
     if (phase === 'idle') return;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0, timer = 0;
+    let frame = 0, timer = 0, mobileFlight = false;
     const stop = () => setPhase('idle');
     const pointer = event => { if (!event.target.closest('.rocket-return')) stop(); };
     const key = event => {
@@ -36,12 +37,16 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
     if (motion.matches) { home(); stop(); }
     else if (phase === 'igniting') timer = setTimeout(() => setPhase('flying'), 280);
     else if (matchMedia('(max-width: 900px) and (pointer: coarse)').matches) {
+      mobileFlight = true;
+      document.documentElement.dataset.mobileRocketFlight = 'true';
+      const allowFrame = createMobileFrameGate(true);
       // Use one clock for the craft and the page, including slow phone frames.
       // Bound frame advances so a busy section cannot skip part of the ascent.
       const craftAnimations = rocket.current?.querySelector('.rocket-art')?.getAnimations() ?? [];
       craftAnimations.forEach(animation => animation.pause());
       let elapsed = 0, previous;
       const flight = now => {
+        if (!allowFrame(now,60)) { frame=requestAnimationFrame(flight);return; }
         previous ??= now;
         elapsed = Math.min(flightDuration, elapsed + Math.min(34, now - previous));
         previous = now;
@@ -71,6 +76,7 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
     }
     return () => {
       clearTimeout(timer); cancelAnimationFrame(frame);
+      if (mobileFlight) delete document.documentElement.dataset.mobileRocketFlight;
       window.removeEventListener('wheel', stop);
       window.removeEventListener('touchstart', stop);
       window.removeEventListener('keydown', key);
@@ -88,7 +94,7 @@ export default function RocketReturn({ progressRing, visible, atEnd }) {
     if (reduced) { home(); return; }
     startY.current = scrollY;
     setFlightDuration(matchMedia('(max-width: 900px) and (pointer: coarse)').matches
-      ? 2800 + Math.min(1200, startY.current * .06)
+      ? 3200 + Math.min(6800, startY.current * .18)
       : 2050 + Math.min(650, startY.current * .035));
     setPhase('igniting');
   };

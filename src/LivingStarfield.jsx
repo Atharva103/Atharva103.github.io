@@ -70,7 +70,7 @@ export default function LivingStarfield({ journey }) {
    }
    canvas.dataset.boost=boost.toFixed(3);canvas.dataset.time=time.toFixed(3);canvas.dataset.velocity=velocity.toFixed(4);canvas.dataset.phase=phase;
   };
-  const tick=now=>{frame=0;if(disposed)return;if(document.hidden||reduced.matches){canvas.dataset.running='false';backdrop.removeAttribute('data-moving');last=0;if(reduced.matches)paint(now);return;}if(mobileMotion?!allowFrame(now):touch.matches&&last&&now-last<30){frame=requestAnimationFrame(tick);return;}paint(now);frame=requestAnimationFrame(tick);};
+  const tick=now=>{frame=0;if(disposed)return;if(document.hidden||reduced.matches){canvas.dataset.running='false';backdrop.removeAttribute('data-moving');last=0;if(reduced.matches)paint(now);return;}if(mobileMotion?!allowFrame(now,document.documentElement.dataset.mobileRocketFlight==='true'?20:30):touch.matches&&last&&now-last<30){frame=requestAnimationFrame(tick);return;}paint(now);frame=requestAnimationFrame(tick);};
   const sync=()=>{cancelAnimationFrame(frame);frame=0;last=0;allowFrame.reset();const moving=!document.hidden&&!reduced.matches;canvas.dataset.running=String(moving);backdrop.toggleAttribute('data-moving',moving);if(document.hidden){canvas.width=1;canvas.height=1;return;}measure();paint(performance.now());if(moving)frame=requestAnimationFrame(tick);};
   const resize=()=>{measure();if(reduced.matches)paint(performance.now());};
   const move=event=>{if(event.pointerType!=='mouse'||touch.matches||reduced.matches)return;pointer.tx=(event.clientX/innerWidth-.5)*18;pointer.ty=(event.clientY/innerHeight-.5)*12;pointer.px=event.clientX;pointer.py=event.clientY;};
