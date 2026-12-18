@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './space-journey.css';
+import { navigatePortfolio, portfolioPage } from './portfolioRoutes';
 import EarthHorizon from './EarthHorizon';
 import SolarPassage from './SolarPassage';
 import DepartureFlight from './DepartureFlight';
@@ -8,6 +9,7 @@ import InterstellarPassage, { prepareInterstellarCloud } from './InterstellarPas
 
 const INTRO_KEY = 'atharva-universe-entered';
 export function needsLaunch() {
+  if (portfolioPage() === 'tech') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if (window.location.hash && window.location.hash !== '#home') return false;
   try { return sessionStorage.getItem(INTRO_KEY) !== '1'; } catch { return true; }
@@ -91,10 +93,11 @@ export function LaunchSequence({ onComplete, onReveal, sharedJourney, returnFocu
   const revealCallback = useRef(onReveal);
   revealCallback.current = onReveal;
   const finish = () => {
-    if(phase==='life-zoom'){window.location.hash='#life';return;}
+    if(phase==='life-zoom'){navigatePortfolio('life');return;}
     journey.current.phase = 'idle';
     journey.current.arrival = 1;
     try { sessionStorage.setItem(INTRO_KEY, '1'); } catch { /* Storage may be unavailable. */ }
+    navigatePortfolio('tech');
     callback.current();
   };
   const finishRef = useRef(finish);
@@ -134,7 +137,7 @@ export function LaunchSequence({ onComplete, onReveal, sharedJourney, returnFocu
   },[phase]);
   const beginLife = () => {
     if(phase!=='ready')return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.location.hash='#life';return;}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){navigatePortfolio('life');return;}
     // Prepare the destination behind the existing, still-playing Earth shot.
     window.dispatchEvent(new Event('atharva:prepare-life'));
     setPhase('life-zoom');

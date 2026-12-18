@@ -6,6 +6,7 @@ import LivingStarfield from './LivingStarfield';
 import RocketReturn from './RocketReturn';
 import ContactForm from './ContactForm';
 import LifeVisitLoader from './LifeVisitLoader';
+import { initializePortfolioRoutes, navigatePortfolio, portfolioPage, PORTFOLIO_ROUTE_EVENT } from './portfolioRoutes';
 import { InteriorAtmosphere } from './InteriorUniverse';
 import FilmChapter from './FilmChapter';
 import { LaunchSequence, JourneyTransition, needsLaunch } from './SpaceJourney';
@@ -602,6 +603,19 @@ function DetailDialog({ item, onClose }) {
 
 function App() {
   const [siteLoading, setSiteLoading] = useState(needsLaunch);
+  useEffect(() => {
+    // A returning root visit still skips the intro, as it did before.
+    if (!siteLoading && portfolioPage() === 'launch') navigatePortfolio('tech', { replace: true, hash: location.hash || '#home' });
+    const sync = () => {
+      const page = portfolioPage();
+      if (page === 'life') return;
+      setHeroEntering(page === 'tech');
+      setSiteLoading(page === 'launch');
+    };
+    window.addEventListener(PORTFOLIO_ROUTE_EVENT, sync);
+    window.addEventListener('popstate', sync);
+    return () => { window.removeEventListener(PORTFOLIO_ROUTE_EVENT, sync); window.removeEventListener('popstate', sync); };
+  }, []);
   const [heroEntering, setHeroEntering] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileNavigation, setMobileNavigation] = useState(() => window.matchMedia('(max-width: 900px)').matches);
@@ -844,7 +858,7 @@ function App() {
               <a href="mailto:atharva10103@gmail.com" aria-label="Email Atharva">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
               </a>
-              <button type="button" className="launch-replay" onClick={(event) => { launchOpener.current=event.currentTarget; setHeroEntering(false); setSiteLoading(true); }}>Back to space</button>
+              <button type="button" className="launch-replay" onClick={(event) => { launchOpener.current=event.currentTarget; setHeroEntering(false); setSiteLoading(true); navigatePortfolio('launch'); }}>Back to space</button>
             </nav>
           </div>
         </div>
@@ -976,7 +990,7 @@ function App() {
           <Reveal className="contact-details">
             <div className="contact-links">
               <a href="mailto:atharva10103@gmail.com"><span><Icon>✉</Icon></span><div><small>Email me</small><b>atharva10103@gmail.com</b></div><Icon>↗</Icon></a>
-              <a href="#life" onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) window.dispatchEvent(new Event('atharva:visit-life')); }}><span><Icon>✧</Icon></span><div><small>A little beyond the code</small><b>Visit me beyond the tech</b></div><Icon>↗</Icon></a>
+              <a href="#life" onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); window.dispatchEvent(new Event('atharva:visit-life')); navigatePortfolio('life'); } }}><span><Icon>✧</Icon></span><div><small>A little beyond the code</small><b>Visit me beyond the tech</b></div><Icon>↗</Icon></a>
               <a href="https://www.linkedin.com/in/atharva-lokhande10" target="_blank" rel="noreferrer"><span><Icon>in</Icon></span><div><small>Find me on</small><b>LinkedIn / atharva-lokhande10</b></div><Icon>↗</Icon></a>
               <a href="https://www.instagram.com/atharva__lokhande/" target="_blank" rel="noopener noreferrer">
                 <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></span>
@@ -1002,7 +1016,7 @@ function App() {
 
 const LifePortfolio = lazy(() => import('./life/LifePortfolio'));
 function PortfolioRoot(){
- const [personal,setPersonal]=useState(()=>location.hash.startsWith('#life'));
+ const [personal,setPersonal]=useState(()=>portfolioPage()==='life');
  const [preparingLife,setPreparingLife]=useState(false);
  const [visitingLife,setVisitingLife]=useState(false);
  const wasVisitingLife=useRef(false);
@@ -1013,10 +1027,10 @@ function PortfolioRoot(){
  useEffect(()=>{
   const prepare=()=>setPreparingLife(true);
   const visit=()=>{setVisitingLife(true);setPersonal(true);setPreparingLife(false);};
-  const sync=()=>{const life=location.hash.startsWith('#life');setPersonal(life);setPreparingLife(false);if(!life)setVisitingLife(false);};
+  const sync=()=>{const life=portfolioPage()==='life';setPersonal(life);setPreparingLife(false);if(!life)setVisitingLife(false);};
   window.addEventListener('atharva:visit-life',visit);
-  window.addEventListener('atharva:prepare-life',prepare);window.addEventListener('hashchange',sync);
-  return()=>{window.removeEventListener('atharva:visit-life',visit);window.removeEventListener('atharva:prepare-life',prepare);window.removeEventListener('hashchange',sync);};
+  window.addEventListener('atharva:prepare-life',prepare);window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);window.addEventListener(PORTFOLIO_ROUTE_EVENT,sync);
+  return()=>{window.removeEventListener('atharva:visit-life',visit);window.removeEventListener('atharva:prepare-life',prepare);window.removeEventListener('hashchange',sync);window.removeEventListener('popstate',sync);window.removeEventListener(PORTFOLIO_ROUTE_EVENT,sync);};
  },[]);
  return <>
   {(!personal||preparingLife)&&<App/>}
@@ -1026,4 +1040,5 @@ function PortfolioRoot(){
   {visitingLife&&<LifeVisitLoader onComplete={()=>setVisitingLife(false)}/>}
  </>;
 }
+initializePortfolioRoutes();
 createRoot(document.getElementById('root')).render(<StrictMode><PortfolioRoot /></StrictMode>);
