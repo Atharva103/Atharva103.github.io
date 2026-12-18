@@ -30,5 +30,22 @@
     <div id="root"></div>
     <noscript>This portfolio needs JavaScript. You can contact Atharva at <a href="mailto:atharva10103@gmail.com">atharva10103@gmail.com</a>.</noscript>
     <script type="module" src="/src/main.jsx"></script>
+    <!-- Cookie-free analytics: choose the token for the current production domain. -->
+    <script>
+      // Load each public site's own cookieless Cloudflare Web Analytics beacon.
+      (() => {
+        const tokens = {
+          'atharva103.github.io': '30bb43c13a5641d299352757a12994aa',
+          'atharvame.netlify.app': '72ac0eea2dc344899a11030a0a9fe1ec',
+        };
+        const token = tokens[location.hostname];
+        if (!token || document.querySelector('script[data-cf-beacon]')) return;
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        script.dataset.cfBeacon = JSON.stringify({ token });
+        document.head.appendChild(script);
+      })();
+    </script>
   </body>
 </html>
