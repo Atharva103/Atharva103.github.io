@@ -2070,6 +2070,7 @@ button { border: 0; }
   .site-footer .footer-year-mobile { display:block; grid-column:3; grid-row:2; justify-self:end; font:8px/1.35 var(--mono); white-space:nowrap; transform:translateY(-14px); }
 
   .site-header.is-home-active { border-color: transparent; box-shadow: none;}
+  .site-header.is-home-active:not(.is-scrolled):not(:has(.nav-links.open)) { background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; }
 
   .hero-grid { transform: translateY(-12px);}
 
