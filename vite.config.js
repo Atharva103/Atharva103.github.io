@@ -1,8 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 
 export default defineConfig(() => {
   const base = process.env.VITE_PUBLIC_BASE || '/';
+  let outputDirectory;
   return {
     base,
     plugins: [
@@ -16,7 +19,21 @@ export default defineConfig(() => {
           return result === code ? null : { code: result, map: null };
         }
       },
-      react()
+      react(),
+      {
+        name: 'portfolio-page-entrypoints',
+        configResolved(config) { outputDirectory = resolve(config.root, config.build.outDir); },
+        async closeBundle() {
+          // Real entry files support refresh and direct links on GitHub Pages
+          // and Netlify, with the identical compiled app and absolute assets.
+          const html = await readFile(resolve(outputDirectory, 'index.html'), 'utf8');
+          await Promise.all(['tech', 'life'].map(async page => {
+            const directory = resolve(outputDirectory, page);
+            await mkdir(directory, { recursive: true });
+            await writeFile(resolve(directory, 'index.html'), html);
+          }));
+        }
+      }
     ]
   };
 });
