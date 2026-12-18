@@ -23,12 +23,28 @@ export function InteriorAtmosphere({ active }) {
       for(const [shot,offset] of updates)shot.style.setProperty('--shot-offset',`${offset}px`);
     };
     const pointer={x:0,y:0,tx:0,ty:0};
-    const measure=()=>{width=innerWidth;height=innerHeight;const dpr=Math.min(devicePixelRatio||1,1.25);canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+    const glows=new Map();
+    let glowWidth=0,glowRatio=0;
+    const cacheGlows=dpr=>{
+      if(!mobileMotion||(glowWidth===width&&glowRatio===dpr))return;
+      glowWidth=width;glowRatio=dpr;glows.clear();
+      for(const [factor,color] of [[.58,'rgba(36,100,157,.16)'],[.44,'rgba(147,67,38,.075)']]){
+        const radius=width*factor,surface=document.createElement('canvas');
+        surface.width=surface.height=Math.ceil(radius*2*dpr);
+        const glow=surface.getContext('2d');if(!glow)continue;
+        glow.setTransform(dpr,0,0,dpr,0,0);
+        const gradient=glow.createRadialGradient(radius,radius,0,radius,radius,radius);
+        gradient.addColorStop(0,color);gradient.addColorStop(1,'transparent');
+        glow.fillStyle=gradient;glow.fillRect(0,0,radius*2,radius*2);
+        glows.set(color,surface);
+      }
+    };
+    const measure=()=>{width=innerWidth;height=innerHeight;const dpr=Math.min(devicePixelRatio||1,1.25);canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cacheGlows(dpr);};
     const paint=now=>{
       const dt=last?Math.min(now-last,100)/1000:0;last=now;if(!motion.matches)time+=dt;
       const oldCamera=camera,ease=motion.matches?1:1-Math.exp(-dt*4);camera+=(target-camera)*ease;pointer.x+=(pointer.tx-pointer.x)*ease;pointer.y+=(pointer.ty-pointer.y)*ease;
       ctx.clearRect(0,0,width,height);
-      const light=(x,y,r,color)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);};
+      const light=(x,y,r,color)=>{const cached=mobileMotion&&glows.get(color);if(cached){ctx.drawImage(cached,x-r,y-r,r*2,r*2);return;}const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);};
       const drift=Math.sin(time*.045+camera*.38);
       light(width*(.82+drift*.13)+pointer.x,height*(.34+Math.sin(camera*.6)*.25),width*.58,'rgba(36,100,157,.16)');
       light(width*(.12+Math.sin(camera*.4)*.12),height*.72+pointer.y,width*.44,'rgba(147,67,38,.075)');
@@ -54,7 +70,7 @@ export function InteriorAtmosphere({ active }) {
     const resize=()=>{measure();scroll();if(motion.matches)paint(performance.now());};
     const move=e=>{if(e.pointerType==='mouse'&&!motion.matches){pointer.tx=(e.clientX/width-.5)*20;pointer.ty=(e.clientY/height-.5)*10;}};
     collect();const observer=new MutationObserver(collect);observer.observe(document.querySelector('.project-results'),{childList:true,subtree:true});measure();sync();window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',resize);window.addEventListener('pointermove',move,{passive:true});document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
-    return()=>{cancelAnimationFrame(scrollFrame);observer.disconnect();for(const shot of shots)shot.style.removeProperty('--shot-offset');cancelAnimationFrame(frame);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',move);document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',sync);ctx.clearRect(0,0,width,height);};
+    return()=>{cancelAnimationFrame(scrollFrame);observer.disconnect();glows.clear();for(const shot of shots)shot.style.removeProperty('--shot-offset');cancelAnimationFrame(frame);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',move);document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',sync);ctx.clearRect(0,0,width,height);};
   },[active]);
   return <canvas ref={ref} className="interior-atmosphere" data-active={active||undefined} aria-hidden="true"/>;
 }

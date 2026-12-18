@@ -647,6 +647,8 @@ function App() {
     const sections = [...document.querySelectorAll('main > section[id]')].reverse();
     const skies = sections.map((section) => ({ section, sky: section.querySelector('.cosmic-sky'), visible: false }));
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileMotion = window.matchMedia('(max-width:900px) and (pointer:coarse)').matches;
+    let mobileScrollState = {};
     const timelineElement = timeline.current;
     const markers = [...timelineElement.querySelectorAll('.timeline-marker')];
     const clampProgress = (value) => Math.min(1, Math.max(0, value));
@@ -686,13 +688,22 @@ function App() {
         : timelineElement.getBoundingClientRect().top + timelineElement.clientTop;
       needsMeasurement = false;
 
-      setActiveSection(current?.id || 'home');
-      setShowTop(scrollY > 500);
-      setAtPageEnd(range - scrollY < 120 && scrollY > 500);
-      setHeaderScrolled(scrollY > 50);
+      if (mobileMotion) {
+        const next = { section: current?.id || 'home', top: scrollY > 500, end: range - scrollY < 120 && scrollY > 500, header: scrollY > 50 };
+        if (next.section !== mobileScrollState.section) setActiveSection(next.section);
+        if (next.top !== mobileScrollState.top) setShowTop(next.top);
+        if (next.end !== mobileScrollState.end) setAtPageEnd(next.end);
+        if (next.header !== mobileScrollState.header) setHeaderScrolled(next.header);
+        mobileScrollState = next;
+      } else {
+        setActiveSection(current?.id || 'home');
+        setShowTop(scrollY > 500);
+        setAtPageEnd(range - scrollY < 120 && scrollY > 500);
+        setHeaderScrolled(scrollY > 50);
+      }
       for (const scene of skies) {
         const { sky, inView, passage } = scene;
-        const animate = inView && !motion.matches;
+        const animate = inView && !motion.matches && !mobileMotion;
         if (animate !== scene.visible) {
           sky.toggleAttribute('data-moving', animate);
           scene.visible = animate;
