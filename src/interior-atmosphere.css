@@ -135,3 +135,19 @@
 @media (prefers-reduced-motion:reduce) {
  #main-content .mission-archive .project-card:not(.is-pending):hover { transform:none; }
 }
+
+/* Phone backgrounds stay quiet and diffuse; only the dust/stars move. */
+@media (max-width:600px),(pointer:coarse) and (max-width:900px) and (max-height:500px) {
+ .universe-background::before,.universe-background[data-moving]::before {
+  animation:none;
+  transform:none;
+  background:
+   radial-gradient(ellipse 95% 100% at 98% 10%,rgb(var(--space-blue-rgb) / .07),transparent 82%),
+   radial-gradient(ellipse 70% 80% at 3% 96%,rgb(var(--space-blue-rgb) / .14),transparent 78%),
+   radial-gradient(ellipse 65% 75% at 0% 52%,#d8643f14,transparent 78%),
+   radial-gradient(ellipse 60% 70% at 93% 94%,#d8643f10,transparent 80%);
+ }
+ #main-content > .hero {
+  --hero-ambient:radial-gradient(ellipse 59% 70% at 3% 52%,#ff784414,#a94f300d 45%,transparent 78%),radial-gradient(ellipse 85% 100% at 100% 5%,#286ebd06,transparent 82%);
+ }
+}

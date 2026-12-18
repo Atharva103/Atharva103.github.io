@@ -8,6 +8,7 @@ export function InteriorAtmosphere({ active }) {
     const canvas=ref.current,ctx=canvas.getContext('2d');if(!ctx)return;
     const motion=matchMedia('(prefers-reduced-motion: reduce)'),touch=matchMedia('(pointer:coarse)');
     const mobileMotion=isMobileMotion(),allowFrame=createMobileFrameGate(mobileMotion);
+    const phoneLighting=matchMedia('(max-width:600px),(pointer:coarse) and (max-width:900px) and (max-height:500px)');
     let scrollFrame=0;
     let frame=0,last=0,time=0,width=0,height=0,camera=scrollY/innerHeight,target=camera;
     const fraction=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
@@ -26,7 +27,7 @@ export function InteriorAtmosphere({ active }) {
     const glows=new Map();
     let glowWidth=0,glowRatio=0;
     const cacheGlows=dpr=>{
-      if(!mobileMotion||(glowWidth===width&&glowRatio===dpr))return;
+      if(phoneLighting.matches||!mobileMotion||(glowWidth===width&&glowRatio===dpr))return;
       glowWidth=width;glowRatio=dpr;glows.clear();
       for(const [factor,color] of [[.58,'rgba(36,100,157,.16)'],[.44,'rgba(147,67,38,.075)']]){
         const radius=width*factor,surface=document.createElement('canvas');
@@ -46,8 +47,10 @@ export function InteriorAtmosphere({ active }) {
       ctx.clearRect(0,0,width,height);
       const light=(x,y,r,color)=>{const cached=mobileMotion&&glows.get(color);if(cached){ctx.drawImage(cached,x-r,y-r,r*2,r*2);return;}const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);};
       const drift=Math.sin(time*.045+camera*.38);
-      light(width*(.82+drift*.13)+pointer.x,height*(.34+Math.sin(camera*.6)*.25),width*.58,'rgba(36,100,157,.16)');
-      light(width*(.12+Math.sin(camera*.4)*.12),height*.72+pointer.y,width*.44,'rgba(147,67,38,.075)');
+      if(!phoneLighting.matches){
+        light(width*(.82+drift*.13)+pointer.x,height*(.34+Math.sin(camera*.6)*.25),width*.58,'rgba(36,100,157,.16)');
+        light(width*(.12+Math.sin(camera*.4)*.12),height*.72+pointer.y,width*.44,'rgba(147,67,38,.075)');
+      }
       // A continuous world-space volume: scrolling advances the camera, reversing
       // the scroll retraces the same space rather than triggering canned scenes.
       const travel=motion.matches?0:camera*.62;
